@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Operator manual / PIXA Documentation</title>
+    <meta name="description" content="The PIXA operator manual: installation, environment variables, every Space surface, CMS and Studio, media with S3 and CloudFront, commerce, services, email, banners, branding, deployment, licensing, troubleshooting and FAQ.">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="https://pixa.dakidarts.com/manual.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="PIXA Documentation">
+    <meta property="og:title" content="Operator manual / PIXA Documentation">
+    <meta property="og:description" content="Run PIXA end to end: install it, brand it, publish pages, sell products, take briefs, send email and move media to S3 and CloudFront.">
+    <meta property="og:url" content="https://pixa.dakidarts.com/manual.html">
+    <meta property="og:image" content="https://pixa.dakidarts.com/assets/screenshots/settings.png">
+    <meta property="og:image:alt" content="The PIXA Space settings screen.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Operator manual / PIXA Documentation">
+    <meta name="twitter:description" content="Installation, settings, every Space surface, storage, commerce, email, deployment and troubleshooting.">
+    <meta name="twitter:image" content="https://pixa.dakidarts.com/assets/screenshots/settings.png">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Outfit:wght@200..800&amp;display=swap">
+    <link rel="stylesheet" href="assets/css/docs.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "TechArticle",
+                "@id": "https://pixa.dakidarts.com/manual.html",
+                "headline": "PIXA operator manual",
+                "description": "Installation, configuration, Space surfaces, CMS, media, commerce, services, email, banners, deployment, licensing and troubleshooting for PIXA.",
+                "inLanguage": "en",
+                "proficiencyLevel": "Beginner to Advanced",
+                "about": {"@type": "SoftwareApplication", "name": "PIXA", "applicationCategory": "BusinessApplication", "softwareVersion": "1.0.0"},
+                "isPartOf": {"@type": "WebSite", "name": "PIXA Documentation", "url": "https://pixa.dakidarts.com/"}
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Documentation", "item": "https://pixa.dakidarts.com/"},
+                    {"@type": "ListItem", "position": 2, "name": "Operator manual", "item": "https://pixa.dakidarts.com/manual.html"}
+                ]
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+    <div class="topbar__inner">
+        <a class="brand" href="index.html" aria-label="PIXA documentation home">
+            <span class="brand__mark" aria-hidden="true">
+                <svg viewBox="0 0 64 64" focusable="false">
+                    <circle cx="32" cy="32" r="25" fill="none" stroke="#f39c12" stroke-opacity=".45" stroke-width="2.5"></circle>
+                    <path d="M43 32 L37.5 41.5 L26.5 41.5 L21 32 L26.5 22.5 L37.5 22.5 Z" fill="none" stroke="#f39c12" stroke-width="3.5" stroke-linejoin="round"></path>
+                    <g stroke="#f39c12" stroke-width="4" stroke-linecap="round">
+                        <line x1="43" y1="32" x2="52.8" y2="44"></line>
+                        <line x1="37.5" y1="41.5" x2="37.5" y2="56.6"></line>
+                        <line x1="26.5" y1="41.5" x2="11.9" y2="45.3"></line>
+                        <line x1="21" y1="32" x2="11.2" y2="20"></line>
+                        <line x1="26.5" y1="22.5" x2="26.5" y2="7.4"></line>
+                        <line x1="37.5" y1="22.5" x2="52.1" y2="18.7"></line>
+                    </g>
+                </svg>
+            </span>
+            <span class="brand__text"><strong>PIXA</strong><span>Documentation</span></span>
+        </a>
+        <div class="topbar__tools">
+            <label class="search" for="doc-search">
+                <svg class="search__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                <input id="doc-search" type="search" placeholder="Search the docs" autocomplete="off" data-doc-search>
+            </label>
+            <span class="pill">v1.0.0</span>
+            <span class="pill pill--accent">Django 6.1</span>
+            <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="sidenav">
+                <span class="menu-toggle__bars" aria-hidden="true"></span> Menu
+            </button>
+        </div>
+    </div>
+</header>
+
+<div class="shell">
+    <aside class="sidenav" id="sidenav" data-sidenav aria-label="Documentation navigation">
+        <p class="sidenav__label">PIXA manual</p>
+        <p class="sidenav__meta">Version 1.0.0 / Django 6.1</p>
+
+        <p class="sidenav__group">Start</p>
+        <a href="index.html">Overview</a>
+        <a href="features.html">Feature catalogue</a>
+
+        <p class="sidenav__group">Manual</p>
+        <a href="manual.html" aria-current="page">Operator manual</a>
+        <a class="sidenav__sub" href="manual.html#install">Installation</a>
+        <a class="sidenav__sub" href="manual.html#space">The Space console</a>
+        <a class="sidenav__sub" href="manual.html#studio">CMS and Studio</a>
+        <a class="sidenav__sub" href="manual.html#media">Media and CDN</a>
+        <a class="sidenav__sub" href="manual.html#commerce">Commerce</a>
+        <a class="sidenav__sub" href="manual.html#email">Email</a>
+        <a class="sidenav__sub" href="manual.html#deployment">Deployment</a>
+        <a class="sidenav__sub" href="manual.html#troubleshooting">Troubleshooting</a>
+
+        <p class="sidenav__group">Release</p>
+        <a href="changelog.html">Changelog</a>
+
+        <div class="sidenav__foot">
+            <a class="sidenav__cta" href="manual.html#quick-start">Quick start</a>
+        </div>
+    </aside>
+
+    <main class="main" id="main">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Documentation</a>
+            <span aria-hidden="true">/</span>
+            <span>Operator manual</span>
+        </nav>
+
+        <p class="kicker">Operator manual / v1.0.0</p>
+        <h1>Run PIXA <em>end to end.</em></h1>
+        <p class="summary">Install it, brand it, publish pages, sell products, take briefs, send email, move media to S3 and CloudFront, and keep it healthy, without touching code.</p>
+
+        <nav class="toc" aria-label="On this page">
+            <strong>On this page</strong>
+            <ul>
+                <li><a href="#quick-start">Quick start</a></li>
+                <li><a href="#install">Installation</a></li>
+                <li><a href="#environment">Environment variables</a></li>
+                <li><a href="#space">The Space console</a></li>
+                <li><a href="#studio">CMS and Studio</a></li>
+                <li><a href="#media">Media, storage and CDN</a></li>
+                <li><a href="#commerce">Commerce and orders</a></li>
+                <li><a href="#services">Services workspace</a></li>
+                <li><a href="#email">Email and the Email Studio</a></li>
+                <li><a href="#banners">Banner Studio</a></li>
+                <li><a href="#account">Account centre</a></li>
+                <li><a href="#branding">Branding, theme and languages</a></li>
+                <li><a href="#deployment">Deployment and operations</a></li>
+                <li><a href="#licensing">Licensing and editions</a></li>
+                <li><a href="#troubleshooting">Troubleshooting</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </nav>
+
+        <section class="section" id="quick-start">
+            <div class="section-head"><span class="section-index">01</span><h2>Quick start</h2></div>
+            <p>The shortest path from archive to a running studio. Each step is expanded in <a href="#install">Installation</a>.</p>
+<pre><code>python3 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+
+# .env in the project root (see Environment variables)
+# DJANGO_SECRET_KEY=change-me
+# PIXA_SITE_URL=http://127.0.0.1:8061
+
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py seed_pixa
+python manage.py runserver 8061</code></pre>
+            <p>Then open <code>http://127.0.0.1:8061/</code>, <code>/account/</code> and <code>/space/</code>.</p>
+        </section>
+
+        <section class="section" id="install">
+            <div class="section-head"><span class="section-index">02</span><h2>Installation</h2></div>
+
+            <h3>Requirements</h3>
+            <ul>
+                <li><strong>Python 3.12 or newer</strong> and <code>pip</code>.</li>
+                <li><strong>SQLite</strong> by default, or <strong>PostgreSQL</strong> when <code>DATABASE_URL</code> is set.</li>
+                <li>No Node.js, bundler or build step. Static assets are served from <code>assets/</code> and <code>static/</code>.</li>
+                <li>Optional: an S3-compatible bucket and CloudFront distribution for media, and an email provider for delivery.</li>
+            </ul>
+
+            <h3>From archive to running site</h3>
+            <ol class="steps">
+                <li>
+                    <strong>Unpack and enter the project</strong>
+                    <p>The archive contains <code>manage.py</code>, <code>config/</code>, <code>apps/</code>, <code>templates/</code>, <code>assets/</code> and <code>requirements.txt</code>.</p>
+                </li>
+                <li>
+                    <strong>Create the virtual environment</strong>
+<pre><code>python3 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt</code></pre>
+                </li>
+                <li>
+                    <strong>Configure the environment</strong>
+                    <p>Copy the documented keys into a <code>.env</code> file in the project root, or export them in your shell. Django's secret key and the public site URL are the minimum. <a href="#environment">Environment variables</a> lists every key.</p>
+                </li>
+                <li>
+                    <strong>Create the database</strong>
+<pre><code>python manage.py migrate</code></pre>
+                    <p>Migrations also run automatically in a normal deployment pipeline if you prefer.</p>
+                </li>
+                <li>
+                    <strong>Create the first owner</strong>
+<pre><code>python manage.py createsuperuser</code></pre>
+                    <p>Accounts are email-first: enter an email address and a password. The account is created with the owner role and full Space access.</p>
+                </li>
+                <li>
+                    <strong>Seed the starter content</strong>
+<pre><code>python manage.py seed_pixa</code></pre>
+                    <p>Seeds the 25 template pages, header, footer and legal menus, social links and the Email Studio templates. It is idempotent. Add <code>--no-pages</code> to skip pages, or <code>--username you@example.com</code> to promote an existing account to owner.</p>
+                </li>
+                <li>
+                    <strong>Run it</strong>
+<pre><code>python manage.py runserver 8061</code></pre>
+                    <p>The project's dev server runs with <code>--noreload</code>; restart it after code changes.</p>
+                </li>
+                <li>
+                    <strong>Open the three doors</strong>
+                    <p><code>http://127.0.0.1:8061/</code> is the public site, <code>/account/</code> is the customer centre, <code>/space/</code> is the studio console.</p>
+                </li>
+            </ol>
+
+            <h3>First-run checklist</h3>
+            <ul>
+                <li>Space &rarr; Settings &rarr; Site: set the studio name, short name, public URL and contact email.</li>
+                <li>Space &rarr; Settings &rarr; Theme: choose fonts and check both dark and light tokens.</li>
+                <li>Space &rarr; Settings &rarr; Social: add the accounts you actually use.</li>
+                <li>Space &rarr; Pages: open the home page in the Studio and publish one change to confirm the pipeline.</li>
+                <li>Space &rarr; Media: upload an image, or configure S3 before importing a library.</li>
+                <li>Space &rarr; Newsletter: add an email provider and send a test.</li>
+                <li>Space &rarr; License (Dakidarts edition): activate the installation.</li>
+            </ul>
+
+            <h3>Upgrading an installation</h3>
+<pre><code>pip install -r requirements.txt
+python manage.py migrate
+python manage.py collectstatic --noinput
+# restart the application server</code></pre>
+            <div class="warn">
+                <strong>Back up first</strong>
+                <p>Copy the database and the media folder before an upgrade. If you use S3, the bucket is already the media backup; back up the database.</p>
+            </div>
+        </section>
+
+        <section class="section" id="environment">
+            <div class="section-head"><span class="section-index">03</span><h2>Environment variables</h2></div>
+            <p>Settings are read from the environment, with a small standard-library <code>.env</code> loader that never overrides a real environment variable. Defaults are suitable for local development.</p>
+
+            <h4>Core</h4>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Variable</th><th>Default</th><th>Purpose</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>DJANGO_SECRET_KEY</code></td><td>insecure dev key</td><td>Signing and session security. Set a long random value in production.</td></tr>
+                        <tr><td><code>DJANGO_DEBUG</code></td><td><code>True</code></td><td>Debug pages and permissive hosts. Set <code>False</code> in production.</td></tr>
+                        <tr><td><code>DJANGO_ALLOWED_HOSTS</code></td><td><code>*</code> when debug</td><td>Comma-separated host names the site answers for.</td></tr>
+                        <tr><td><code>PIXA_EDITION</code></td><td>edition marker</td><td><code>dakidarts</code>, <code>codester</code> or <code>demo</code>.</td></tr>
+                        <tr><td><code>PIXA_VERSION</code></td><td><code>1.0.0</code></td><td>Version shown to the licence hub and in status output.</td></tr>
+                        <tr><td><code>PIXA_SITE_URL</code></td><td><code>http://localhost:8061</code></td><td>Bootstrap public origin before the database is installed. The editable value is in Site settings.</td></tr>
+                        <tr><td><code>PIXA_DEMO_URL</code></td><td><code>https://demo-pixa.dakidarts.com</code></td><td>Demo origin used in links and documentation.</td></tr>
+                        <tr><td><code>PIXA_DOCS_URL</code></td><td><code>https://pixa.dakidarts.com</code></td><td>Documentation origin.</td></tr>
+                        <tr><td><code>DATABASE_URL</code></td><td>SQLite <code>db.sqlite3</code></td><td><code>postgres://user:pass@host:port/name</code> switches to PostgreSQL.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h4>Media and CDN</h4>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Variable</th><th>Purpose</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>AWS_STORAGE_BUCKET_NAME</code></td><td>Fallback bucket when Storage settings has none.</td></tr>
+                        <tr><td><code>AWS_S3_REGION_NAME</code></td><td>Fallback bucket region.</td></tr>
+                        <tr><td><code>AWS_CLOUDFRONT_DOMAIN</code></td><td>Fallback CDN domain for public media URLs.</td></tr>
+                        <tr><td><code>AWS_ACCESS_KEY_ID</code> / <code>AWS_SECRET_ACCESS_KEY</code></td><td>Credentials when not saved in Storage settings.</td></tr>
+                        <tr><td><code>PIXA_FIELD_ENCRYPTION_KEY</code></td><td>Key for reversible encryption of provider and storage secrets stored in the database.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h4>Email</h4>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Variable</th><th>Default</th><th>Purpose</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>EMAIL_BACKEND</code></td><td>console backend</td><td>Django email backend. The console backend prints email instead of sending it.</td></tr>
+                        <tr><td><code>EMAIL_HOST</code></td><td>empty</td><td>SMTP host.</td></tr>
+                        <tr><td><code>EMAIL_PORT</code></td><td><code>587</code></td><td>SMTP port.</td></tr>
+                        <tr><td><code>EMAIL_HOST_USER</code> / <code>EMAIL_HOST_PASSWORD</code></td><td>empty</td><td>SMTP credentials.</td></tr>
+                        <tr><td><code>EMAIL_USE_TLS</code></td><td><code>True</code></td><td>STARTTLS on the SMTP connection.</td></tr>
+                        <tr><td><code>DEFAULT_FROM_EMAIL</code></td><td><code>PIXA Studio &lt;hello@pixa.studio&gt;</code></td><td>Default sender for transactional email.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h4>Security, sizing and licensing</h4>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Variable</th><th>Default</th><th>Purpose</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>DJANGO_SECURE_SSL_REDIRECT</code></td><td><code>True</code> when not debugging</td><td>Redirect HTTP to HTTPS.</td></tr>
+                        <tr><td><code>DJANGO_HSTS_SECONDS</code></td><td><code>31536000</code></td><td>HSTS lifetime in production.</td></tr>
+                        <tr><td><code>PIXA_PAGE_SIZE</code></td><td><code>12</code></td><td>Items per page on public archives.</td></tr>
+                        <tr><td><code>PIXA_SPACE_PAGE_SIZE</code></td><td><code>12</code></td><td>Rows per page in Space lists.</td></tr>
+                        <tr><td><code>PIXA_STUDIO_LOCK_MINUTES</code></td><td><code>20</code></td><td>How long a Studio editing lease lasts.</td></tr>
+                        <tr><td><code>LICENSE_PRODUCT_KEY</code></td><td><code>pixa</code></td><td>Product code sent to LicenseHub.</td></tr>
+                        <tr><td><code>DAKIDARTS_LICENSEHUB_URL</code></td><td><code>https://dakidarts.com</code></td><td>LicenseHub origin.</td></tr>
+                        <tr><td><code>LICENSE_HUB_PUBLIC_KEY</code></td><td>empty</td><td>Ed25519 public key used to verify certificates.</td></tr>
+                        <tr><td><code>LICENSE_OFFLINE_GRACE_DAYS</code></td><td><code>7</code></td><td>Days an already verified certificate keeps working while the hub is unreachable.</td></tr>
+                        <tr><td><code>LICENSE_MESSAGE</code></td><td>built-in</td><td>Message shown when the licence does not verify.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="note">
+                <strong>Database wins for editable values</strong>
+                <p>Brand, theme, storage, email providers, commerce rules and licence settings saved in Space take precedence over environment fallbacks. Environment variables are the bootstrap and the deployment safety net.</p>
+            </div>
+        </section>
+
+        <section class="section" id="space">
+            <div class="section-head"><span class="section-index">04</span><h2>The Space console</h2></div>
+            <p>Space is the staff side of PIXA, mounted at <code>/space/</code>. Sign in at <code>/accounts/login/</code> with an email and password.</p>
+
+            <h3>Roles and access</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Role</th><th>Access</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Owner</strong></td><td>Everything, including settings, team and licence.</td></tr>
+                        <tr><td><strong>Admin</strong></td><td>Space access plus owner-level settings and team management.</td></tr>
+                        <tr><td><strong>Staff</strong></td><td>Space access to the operational surfaces.</td></tr>
+                        <tr><td><strong>Editor</strong></td><td>Space access for content work.</td></tr>
+                        <tr><td><strong>Customer</strong></td><td>No Space access. Uses the account centre only.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Access is role-based, never <code>is_staff</code>-based. Customers are refused at the Space door; destructive and security settings require an owner or admin.</p>
+
+            <h3>Every Space surface</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Path</th><th>Surface</th><th>What it is for</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>/space/</code></td><td>Overview</td><td>Counters, recent activity and system health.</td></tr>
+                        <tr><td><code>/space/search/</code></td><td>Console search</td><td>Search pages, people and orders from one box.</td></tr>
+                        <tr><td><code>/space/health/</code></td><td>Health</td><td>Live readiness checks and sampled history for database and cache.</td></tr>
+                        <tr><td><code>/space/editor/</code></td><td>Pages</td><td>Every public document, its path and its state.</td></tr>
+                        <tr><td><code>/space/editor/&lt;page-id&gt;/</code></td><td>Studio</td><td>The visual block editor for one page.</td></tr>
+                        <tr><td><code>/space/media/</code></td><td>Media</td><td>The asset library, folders and trash.</td></tr>
+                        <tr><td><code>/space/media/storage/</code></td><td>Storage &amp; CDN</td><td>Local disk, S3, CloudFront and the connection tests.</td></tr>
+                        <tr><td><code>/space/products/</code></td><td>Products</td><td>Shop catalogue, categories, discounts, reviews and shop settings.</td></tr>
+                        <tr><td><code>/space/orders/</code></td><td>Orders</td><td>Shop orders, payment and fulfilment.</td></tr>
+                        <tr><td><code>/space/services/</code></td><td>Services</td><td>Services, packages, categories, briefs, proposals, engagements, deliverables, invoices, bookings and availability.</td></tr>
+                        <tr><td><code>/space/bookings/</code></td><td>Bookings</td><td>Discovery calls booked by clients.</td></tr>
+                        <tr><td><code>/space/inquiries/</code></td><td>Inquiries</td><td>Service briefs and their workspace.</td></tr>
+                        <tr><td><code>/space/customers/</code></td><td>Customers</td><td>People with the customer role.</td></tr>
+                        <tr><td><code>/space/newsletter/</code></td><td>Newsletter</td><td>Email Studio, campaigns, subscribers, lists, segments, providers, log and settings.</td></tr>
+                        <tr><td><code>/space/banners/</code></td><td>Banners</td><td>Banner Studio list, editor and previews.</td></tr>
+                        <tr><td><code>/space/settings/</code></td><td>Settings</td><td>Site, theme and social configuration.</td></tr>
+                        <tr><td><code>/space/team/</code></td><td>Team</td><td>Everyone who can sign in to Space, with roles.</td></tr>
+                        <tr><td><code>/space/audit/</code></td><td>Audit log</td><td>Who changed what, and when.</td></tr>
+                        <tr><td><code>/space/redirects/</code></td><td>Redirects</td><td>Old URLs kept alive after a page moves.</td></tr>
+                        <tr><td><code>/space/login-events/</code></td><td>Login events</td><td>Successful and failed sign-in attempts.</td></tr>
+                        <tr><td><code>/space/license/</code></td><td>License</td><td>Activation, hub settings and the validation log (Dakidarts edition).</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Redirects and login events are generic resource lists rather than menu items; the audit log has its own entry under System. All three follow the same list layout.</p>
+
+            <h3>Overview and search</h3>
+            <p>The overview answers "what is happening right now" with counters for pages, media, products, orders, people, subscribers, service briefs, bookings and open invoices, followed by recent activity and the latest health samples. Console search matches pages by title and path, and every registered resource - people, products, categories, service packages, messages, redirects, audit entries and sign-in events - by its own searchable fields.</p>
+
+            <h3>Generic resource lists</h3>
+            <p>One registry drives most list screens. Each gets a heading and subtitle, search, filters, columns with thumbnails and status badges, ordering, pagination, row actions and an empty state. New apps register a resource instead of hand-writing a template, so the console stays consistent as modules are added.</p>
+
+            <h3>Settings</h3>
+            <p>Three top-level tabs: <strong>Site</strong>, <strong>Theme</strong> and <strong>Social</strong>. Site is split into General, Branding &amp; media, Contact, Commerce, Languages, SEO &amp; analytics and Operations. The full field list is in <a href="#branding">Branding, theme and languages</a>.</p>
+
+            <figure class="shot">
+                <a class="shot-open" href="assets/screenshots/settings.png" data-lightbox data-caption="Space settings: site tabs and the general fields">
+                    <img src="assets/screenshots/settings.png" alt="The Settings screen in Space: Site, Theme and Social tabs, a second row of site sections, and fields for site name, short name, legal name, tagline, description, site URL and copyright." width="1440" height="900" loading="lazy">
+                </a>
+                <figcaption>Space / Settings / Site</figcaption>
+            </figure>
+
+            <h3>Team and permissions</h3>
+            <p>The Team list shows everyone who can sign in to Space. Open a member to change their role. The last owner cannot be demoted, and role changes are written to the audit log.</p>
+
+            <h3>Health</h3>
+            <p>The Health page runs the readiness probe and shows the latest sample per component plus history. Readiness results are sampled so the page has a timeline without querying on every request. The raw probe stays available for monitoring.</p>
+
+            <h3>Theme</h3>
+            <p>The console has a dark and a light theme, toggled from the top bar and remembered in <code>pixa-theme</code>. The public site uses the same preference key, so a visitor's choice follows them across both sides where the theme supports it.</p>
+        </section>
+
+        <section class="section" id="studio">
+            <div class="section-head"><span class="section-index">05</span><h2>CMS and Studio</h2></div>
+            <p>Pages are composed of blocks. A block is a registered section type with a schema of fields, defaults and validation. The same schema powers the Studio inspector, the server-side sanitiser, the renderer and the block library.</p>
+
+            <h3>How a public page is resolved</h3>
+            <div class="diagram" role="img" aria-label="Request flow: a public request reaches the CMS resolver, which tries a published page by path, then a redirect, then the designed 404. A page renders its blocks through the renderer.">
+                <div class="diagram__row">
+                    <span class="diagram__node">Request<small>public URL</small></span>
+                    <span class="diagram__arrow" aria-hidden="true">&rarr;</span>
+                    <span class="diagram__node diagram__node--accent">CMS resolver<small>public_urls</small></span>
+                    <span class="diagram__arrow" aria-hidden="true">&rarr;</span>
+                    <span class="diagram__node">Published page<small>by path</small></span>
+                    <span class="diagram__arrow" aria-hidden="true">&rarr;</span>
+                    <span class="diagram__node">Renderer<small>PageBlock rows</small></span>
+                </div>
+                <p class="diagram__note">No page? A redirect is tried next, then the designed 404.</p>
+            </div>
+
+            <h3>Drafts and publishing</h3>
+            <div class="diagram" role="img" aria-label="Publishing flow: the Studio saves a draft snapshot with a version token. Publishing copies it into live page blocks and captures a revision. Restoring a revision stages it back into the draft, never live.">
+                <div class="diagram__row">
+                    <span class="diagram__node">Studio<small>edit</small></span>
+                    <span class="diagram__arrow" aria-hidden="true">&rarr;</span>
+                    <span class="diagram__node diagram__node--accent">draft_snapshot<small>version token</small></span>
+                    <span class="diagram__arrow" aria-hidden="true">&rarr;</span>
+                    <span class="diagram__node">Publish<small>copy to live</small></span>
+                    <span class="diagram__arrow" aria-hidden="true">&rarr;</span>
+                    <span class="diagram__node">PageBlock rows<small>+ PageRevision</small></span>
+                </div>
+                <p class="diagram__note">Restore a revision: it is staged back into the draft, never written live.</p>
+            </div>
+            <ul>
+                <li><strong>Save draft</strong> validates and sanitises the document, bumps <code>draft_version</code> and returns 409 if the version is stale, or 422 if fields are invalid.</li>
+                <li><strong>Publish</strong> copies the document into live <code>PageBlock</code> rows, captures a <code>PageRevision</code> and clears the draft.</li>
+                <li><strong>Preview</strong> uses a signed token valid for one hour and renders the draft through the real page templates. Preview pages are noindex and never public.</li>
+            </ul>
+
+            <h3>The Studio editor</h3>
+            <ul>
+                <li>Toolbar: back to pages, page switcher, save state, device preview, fit and zoom, undo and redo, preview, history, settings and publish.</li>
+                <li>Left rail: layers with reorder, duplicate, show or hide, and delete; plus tabs for Sections, SEO, History and Settings.</li>
+                <li>Add a section from the searchable library, or apply a saved preset.</li>
+                <li>Inspector fields are generated from the block schema: text, rich text, image, select, colour, number, checkbox, list and repeater fields.</li>
+                <li>Autosave with version tokens, a conflict dialog when someone else saved first, and a discard action.</li>
+                <li>Editing locks: a lease per page, released when you leave.</li>
+            </ul>
+
+            <h3>Page settings</h3>
+            <p>Title, path, kind, collection, layout, optional template override, homepage flag, parent page, visibility, sitemap and search inclusion, body class, login requirement, custom CSS, SEO title and description, OG image, canonical URL, noindex, translations, status and scheduling.</p>
+
+            <h3>Menus</h3>
+            <p><code>Menu</code> and <code>MenuItem</code> power the header, footer and legal navigation. Nothing in the templates hard-codes a link list; when a menu is empty the header falls back to published pages.</p>
+
+            <h3>Studio API</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>/api/cms/block-library/</code></td><td>The registered blocks and their schemas.</td></tr>
+                        <tr><td><code>/api/cms/block-library/preview/</code></td><td>Render one block with sample data.</td></tr>
+                        <tr><td><code>/api/cms/pages/&lt;id&gt;/document/</code></td><td>Load the page document.</td></tr>
+                        <tr><td><code>/api/cms/pages/&lt;id&gt;/draft/</code></td><td>Save the draft (version-checked).</td></tr>
+                        <tr><td><code>/api/cms/pages/&lt;id&gt;/publish/</code></td><td>Publish the draft.</td></tr>
+                        <tr><td><code>/api/cms/pages/&lt;id&gt;/discard/</code></td><td>Throw the draft away.</td></tr>
+                        <tr><td><code>/api/cms/pages/&lt;id&gt;/revisions/</code></td><td>List revisions, or restore one into the draft.</td></tr>
+                        <tr><td><code>/api/cms/pages/&lt;id&gt;/schedule/</code></td><td>Schedule the draft for automatic publishing.</td></tr>
+                        <tr><td><code>/api/cms/pages/&lt;id&gt;/export/</code> / <code>import/</code></td><td>Move a page document between installations.</td></tr>
+                        <tr><td><code>/api/cms/pages/&lt;id&gt;/lock/</code></td><td>Acquire or release the editing lease.</td></tr>
+                        <tr><td><code>/api/cms/presets/</code></td><td>List, save, update and favourite section presets.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Scheduled pages are published by the <code>publish_scheduled_pages</code> management command, which you run from cron.</p>
+        </section>
+
+        <section class="section" id="media">
+            <div class="section-head"><span class="section-index">06</span><h2>Media, storage and CDN</h2></div>
+
+            <h3>The media library</h3>
+            <ul>
+                <li>Folders with a name, slug and optional parent; upload images, video and documents.</li>
+                <li>Each asset keeps its original, a thumbnail, generated variants, MIME type, size, dimensions, checksum, usage count and download count.</li>
+                <li>Metadata: title, alt text, caption, tags, focal point and public or private.</li>
+                <li>Favourites, filters, bulk actions and a detail drawer with usage information.</li>
+                <li>Soft delete: assets go to the trash, can be restored, and are purged from storage only when you confirm.</li>
+                <li>The same picker is used by Studio image fields, banner images, product covers, service images and email image blocks.</li>
+            </ul>
+
+            <h3>Storage configuration</h3>
+            <p>Space &rarr; Media &rarr; Storage &amp; CDN. Storage is resolved at runtime on every use, so a switch from local disk to S3 needs no redeploy.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Driver</strong></td><td><code>auto</code> (S3 when a bucket is configured, local otherwise), <code>local</code>, or <code>s3</code>.</td></tr>
+                        <tr><td><strong>Bucket</strong></td><td>The S3 bucket for public media.</td></tr>
+                        <tr><td><strong>Region</strong></td><td>AWS region, for example <code>eu-west-1</code>.</td></tr>
+                        <tr><td><strong>Endpoint URL</strong></td><td>Optional S3-compatible endpoint for Cloudflare R2, MinIO or DigitalOcean Spaces.</td></tr>
+                        <tr><td><strong>Access key / secret key</strong></td><td>Credentials, encrypted at rest when <code>PIXA_FIELD_ENCRYPTION_KEY</code> is set. Leave a saved secret blank to keep it.</td></tr>
+                        <tr><td><strong>CDN domain</strong></td><td>CloudFront or custom domain used to build public media URLs.</td></tr>
+                        <tr><td><strong>Key prefix</strong></td><td>Optional folder inside the bucket, for example <code>media</code>.</td></tr>
+                        <tr><td><strong>Signed URLs</strong></td><td>Use querystring-authenticated S3 URLs instead of public objects.</td></tr>
+                        <tr><td><strong>Cache control</strong></td><td>Max-age written on uploaded objects.</td></tr>
+                        <tr><td><strong>CloudFront distribution ID</strong></td><td>Enables invalidations from Space.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Moving to S3 and CloudFront</h3>
+            <ol>
+                <li>Create the bucket in the region you want. Block public access unless you serve through CloudFront with an origin access control, or use signed URLs.</li>
+                <li>Create an IAM user or role that can list the bucket and put, get, delete and head objects. Add CloudFront invalidation permission if you want Space to purge the CDN.</li>
+                <li>In Space, set Driver to S3 (or keep Automatic), then the bucket, region, keys and the CDN domain.</li>
+                <li>Use <strong>Test connection</strong>. PIXA writes and deletes a small probe object.</li>
+                <li>Use <strong>Sync</strong> to upload existing local media. It skips objects whose size already matches, and can invalidate CloudFront afterwards.</li>
+                <li>New uploads now go straight to S3 and are served from the CDN domain.</li>
+            </ol>
+            <div class="tip">
+                <strong>Switching back</strong>
+                <p>Set the driver to Local disk. Existing S3 objects are not downloaded automatically; copy the bucket to the local media folder first if you need them.</p>
+            </div>
+            <figure class="shot">
+                <a class="shot-open" href="assets/screenshots/storage-cdn.png" data-lightbox data-caption="Storage and CDN in Space">
+                    <img src="assets/screenshots/storage-cdn.png" alt="The Storage and CDN page: driver, CDN and last-test cards above storage configuration fields for driver, bucket, region, endpoint URL, access key, secret key, CDN domain and key prefix." width="1440" height="900" loading="lazy">
+                </a>
+                <figcaption>Space / Media / Storage &amp; CDN</figcaption>
+            </figure>
+        </section>
+
+        <section class="section" id="commerce">
+            <div class="section-head"><span class="section-index">07</span><h2>Commerce and orders</h2></div>
+
+            <h3>The storefront</h3>
+            <p>Shop, category and tag archives, product detail, cart, checkout, wishlist and the private order page. The order page is addressed by order id plus an access token, so a customer can revisit it from the email without an account.</p>
+
+            <h3>Catalogue</h3>
+            <ul>
+                <li>Products belong to a category and can carry tags, an SKU, summary and description, benefits, specs, included items, delivery and warranty notes.</li>
+                <li>Pricing: price, compare-at price and cost price. Inventory: stock quantity, low-stock threshold and tracking. Digital products are flagged and delivered as files.</li>
+                <li>Media: cover path plus a gallery of media-library paths. Presentation: icon, tone, featured, sort order.</li>
+                <li>Reviews are submitted by buyers and moderated in Space before they appear.</li>
+                <li>Discounts support percent or fixed amounts, a minimum subtotal, a schedule, a usage limit and an optional shipping discount.</li>
+            </ul>
+
+            <h3>Checkout</h3>
+            <ol>
+                <li>The cart stores items for a signed-in customer or a session.</li>
+                <li>Checkout collects contact, shipping or local pickup, an optional discount code and a payment method.</li>
+                <li>Shipping is a flat rate with an optional free-shipping threshold; tax is a rate plus label from Shop settings.</li>
+                <li>With manual payment, the order is saved as pending and the buyer sees your bank details and instructions.</li>
+                <li>A provider app can register its checkout through the payment hook and appears next to the manual option.</li>
+                <li>Staff confirm payment in Space, which moves the order to paid and triggers the receipt email.</li>
+            </ol>
+
+            <h3>The order desk</h3>
+            <p>The Orders list shows order number, customer, items, total, payment badge, status and date. The detail view handles line items, totals, payment, fulfilment, tracking, returns, notes and the printable invoice. Statuses cover the normal life of an order from pending to delivered or cancelled; returns have their own request, approval and received states.</p>
+
+            <h3>Shop settings</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+                    <tbody>
+                        <tr><td>Order prefix</td><td><code>PX</code></td><td>Prefix of generated order numbers.</td></tr>
+                        <tr><td>Low stock threshold</td><td><code>3</code></td><td>When a product is flagged low.</td></tr>
+                        <tr><td>Return window</td><td><code>14</code> days</td><td>How long a buyer can request a return.</td></tr>
+                        <tr><td>Shipping flat rate</td><td><code>0</code></td><td>Flat shipping cost.</td></tr>
+                        <tr><td>Free shipping threshold</td><td><code>0</code></td><td>Subtotal above which shipping is free. Zero disables it.</td></tr>
+                        <tr><td>Tax rate / label</td><td><code>0</code> / VAT</td><td>Tax percentage and the name shown to buyers.</td></tr>
+                        <tr><td>Checkout note</td><td>empty</td><td>Copy shown at checkout.</td></tr>
+                        <tr><td>Local pickup</td><td>enabled</td><td>Allow collecting from the studio, with its own label.</td></tr>
+                        <tr><td>Shipping enabled</td><td>enabled</td><td>Offer delivery at all.</td></tr>
+                        <tr><td>Invoice footer</td><td>empty</td><td>Legal or thank-you copy on invoices.</td></tr>
+                        <tr><td>Manual payment</td><td>enabled</td><td>Bank transfer or payment on delivery.</td></tr>
+                        <tr><td>Bank details / instructions</td><td>empty</td><td>What the buyer reads after placing the order.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Order email</h3>
+            <p>Transactional templates cover order acknowledgement, payment received, shipped, cancelled, refund, return updates and cart reminders. They are editable in Email Studio and sent through the configured provider. <code>send_cart_reminders</code> is the command behind abandoned-cart email and should run from cron.</p>
+        </section>
+
+        <section class="section" id="services">
+            <div class="section-head"><span class="section-index">08</span><h2>Services workspace</h2></div>
+
+            <h3>Set up the offer</h3>
+            <ol>
+                <li>Space &rarr; Services: create a service with a category, summary, overview, details, image, audience, lead time, price note and what is included.</li>
+                <li>Add packages with a name, description, price, billing type and feature list.</li>
+                <li>Check the public page at <code>/services/</code> and each detail page.</li>
+            </ol>
+
+            <h3>From brief to delivered work</h3>
+            <ol class="steps">
+                <li><strong>Client sends a brief</strong><p>The public form asks for contact details, budget range, timeline and the brief itself. The client gets an acknowledgement email and a reference number.</p></li>
+                <li><strong>Triage in Space</strong><p>The inquiry appears with status, priority, owner, value and next action. Notes and client-visible updates are kept on the record.</p></li>
+                <li><strong>Draft a proposal</strong><p>Proposals have versions, a scope list, an amount, tax, validity date and a signed token page. The client can accept or decline online.</p></li>
+                <li><strong>Run the engagement</strong><p>Milestones, tasks, deliverables, change requests, invoices and the client thread carry the work to delivery.</p></li>
+                <li><strong>Deliver and invoice</strong><p>Deliverables get approval or feedback. Invoices have their own public token page and mark the engagement when paid.</p></li>
+            </ol>
+
+            <h3>Client pages</h3>
+            <ul>
+                <li><code>/workspace/&lt;token&gt;/</code> - the client workspace for one brief.</li>
+                <li><code>/proposals/&lt;token&gt;/</code> - review and respond to a proposal.</li>
+                <li><code>/invoices/&lt;token&gt;/</code> - view an invoice.</li>
+                <li><code>/book/</code> - book a discovery call from the availability rules.</li>
+            </ul>
+
+            <h3>Space surfaces</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Surface</th><th>Path</th><th>Purpose</th></tr></thead>
+                    <tbody>
+                        <tr><td>Services</td><td><code>/space/services/</code></td><td>The offer and its packages.</td></tr>
+                        <tr><td>Categories</td><td><code>/space/services/categories/</code></td><td>Grouping and ordering.</td></tr>
+                        <tr><td>Inquiries</td><td><code>/space/inquiries/</code></td><td>Briefs and the full request workspace.</td></tr>
+                        <tr><td>Proposals</td><td><code>/space/proposals/</code></td><td>Sent, accepted and declined proposals.</td></tr>
+                        <tr><td>Engagements</td><td><code>/space/engagements/</code></td><td>Active and delivered client work.</td></tr>
+                        <tr><td>Deliverables</td><td><code>/space/deliverables/</code></td><td>Files and approval state.</td></tr>
+                        <tr><td>Invoices</td><td><code>/space/invoices/</code></td><td>Issued and paid service invoices.</td></tr>
+                        <tr><td>Bookings</td><td><code>/space/bookings/</code></td><td>Discovery calls to confirm.</td></tr>
+                        <tr><td>Availability</td><td><code>/space/availability/</code></td><td>Weekday and time-slot rules.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="section" id="email">
+            <div class="section-head"><span class="section-index">09</span><h2>Email and the Email Studio</h2></div>
+
+            <h3>How sending works</h3>
+            <p>Every send resolves a provider: the default active <code>EmailProvider</code> in Space when one exists, otherwise Django's configured backend. The console backend is the default, so nothing leaves the machine until you configure a provider.</p>
+
+            <h3>Providers</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Kind</th><th>What you enter</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>SMTP</strong></td><td>Host, port, username, password, TLS or SSL.</td></tr>
+                        <tr><td><strong>SendGrid</strong></td><td>API key and verified sender.</td></tr>
+                        <tr><td><strong>Mailgun</strong></td><td>Domain as the host, API key and sender.</td></tr>
+                        <tr><td><strong>Postmark</strong></td><td>Server token and sender.</td></tr>
+                        <tr><td><strong>Amazon SES</strong></td><td>Region, credentials and a verified sender.</td></tr>
+                        <tr><td><strong>Console</strong></td><td>No credentials; prints to the server log.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Each provider can be tested from Space. Mark one as default; the monthly sent counter is kept per provider.</p>
+
+            <h3>Audience</h3>
+            <ul>
+                <li><strong>Lists</strong> with double opt-in and visibility.</li>
+                <li><strong>Subscribers</strong> with status (pending, confirmed, unsubscribed), source, consent IP, tags, custom fields and notes; import and export from Space.</li>
+                <li><strong>Segments</strong> with rules stored as JSON and an active flag.</li>
+            </ul>
+
+            <h3>The Email Studio</h3>
+            <p>Templates are built from blocks and previewed live. The palette includes headings, eyebrows, paragraphs, images, buttons, quotes, callouts, columns, dividers, spacers, signatures and footers. A template can be a campaign layout or a transactional override; the override wins at runtime when it has a stable key and is marked for transactional use.</p>
+
+            <h3>Campaigns</h3>
+            <ol>
+                <li>Create a campaign: name, subject, preheader, template, lists or segment, sender and reply-to.</li>
+                <li>Preview and test before sending.</li>
+                <li>Send now, schedule for later, or cancel a scheduled send.</li>
+                <li>Read the report: recipients, sent, opened, clicked, bounced and unsubscribed.</li>
+            </ol>
+            <p><code>send_scheduled_campaigns</code> is the management command that dispatches scheduled campaigns; run it from cron.</p>
+
+            <h3>Transactional email</h3>
+            <p>PIXA sends email for account flows and studio activity, including welcome and confirmation, order acknowledgement, payment, shipment, cancellation and returns, service acknowledgements, client messages, proposals, service invoices and deliverables, change requests and cart reminders. Django's password reset emails are used for account recovery. Edit any of them in Email Studio.</p>
+
+            <h3>Tracking and webhooks</h3>
+            <p>Campaign email carries first-party open pixels and click links. Provider events arrive at <code>/webhooks/email/&lt;provider&gt;/</code> and update deliveries. Every attempt is visible in the email log with status, provider, message id and error.</p>
+
+            <h3>Newsletter settings</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Setting</th><th>Default</th><th>Purpose</th></tr></thead>
+                    <tbody>
+                        <tr><td>Default from name / email</td><td>PIXA / blank</td><td>Sender used when a provider does not set one.</td></tr>
+                        <tr><td>Reply-to</td><td>blank</td><td>Where replies go.</td></tr>
+                        <tr><td>Postal address</td><td>blank</td><td>Required in the footer for many jurisdictions.</td></tr>
+                        <tr><td>Unsubscribe text</td><td>branded default</td><td>Copy in the footer of every newsletter.</td></tr>
+                        <tr><td>Send welcome</td><td>on</td><td>Send the welcome email after confirmation.</td></tr>
+                        <tr><td>Welcome subject</td><td>You are on the list</td><td>Subject of that email.</td></tr>
+                        <tr><td>Default double opt-in</td><td>on</td><td>New lists require confirmation by default.</td></tr>
+                        <tr><td>Daily send limit</td><td><code>500</code></td><td>Guard against sending an unlimited batch in one day.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="section" id="banners">
+            <div class="section-head"><span class="section-index">10</span><h2>Banner Studio</h2></div>
+            <p>Banners are announcement bars, inline strips and popups managed at <code>/space/banners/</code> and rendered on public pages by the banner partials.</p>
+
+            <h3>Templates</h3>
+            <p>Twelve templates, grouped into three families:</p>
+            <ul>
+                <li><strong>Announcement bars</strong>: <code>announcement</code>, <code>announcement-plain</code>, <code>announcement-urgent</code>.</li>
+                <li><strong>Strips and inline</strong>: <code>footer-strip</code>, <code>home-hero</code>, <code>inline-promo</code>.</li>
+                <li><strong>Popups</strong>: <code>popup-card</code>, <code>popup-lead-magnet</code>, <code>popup-offer</code>, <code>popup-editorial</code>, <code>popup-booking</code>, <code>popup-notice</code>.</li>
+            </ul>
+
+            <h3>The editor</h3>
+            <p>The inspector groups Content (eyebrow, badge, heading, body), Actions (primary and secondary buttons), Media &amp; behaviour (image, dismissible), and Design &amp; delivery (style, placement, schedule, targeting, analytics). The preview updates live at desktop, tablet and mobile widths and can be opened before saving.</p>
+
+            <h3>Targeting and delivery</h3>
+            <ul>
+                <li>Placement: announcement bar, inline strip or popup.</li>
+                <li>Start and end date, optional path prefixes, display frequency in hours and dismissible or persistent.</li>
+                <li>Style, image and image position, translations per language.</li>
+                <li>Popups have a configurable delay before opening.</li>
+                <li>Impressions and clicks are recorded through the public tracking endpoints.</li>
+            </ul>
+        </section>
+
+        <section class="section" id="account">
+            <div class="section-head"><span class="section-index">11</span><h2>Account centre</h2></div>
+            <p>The customer side of PIXA at <code>/account/</code>, available to any signed-in user.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Page</th><th>What it does</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>/account/</code></td><td>Overview with recent orders, addresses and downloads when commerce is present.</td></tr>
+                        <tr><td><code>/account/profile/</code></td><td>Name, phone, company, avatar, language, timezone and marketing preference.</td></tr>
+                        <tr><td><code>/account/addresses/</code></td><td>Shipping and billing addresses with a default.</td></tr>
+                        <tr><td><code>/account/security/</code></td><td>Password change and recent sign-in history.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>The session panel links staff to Space and signs out with a POST. Customers never see the console navigation.</p>
+
+            <h3>Authentication</h3>
+            <ul>
+                <li><code>/accounts/login/</code> - email and password.</li>
+                <li><code>/accounts/register/</code> - create an account.</li>
+                <li><code>/accounts/password-reset/</code> - the full reset cycle with an emailed link.</li>
+                <li><code>/accounts/logout/</code> - POST only.</li>
+            </ul>
+        </section>
+
+        <section class="section" id="branding">
+            <div class="section-head"><span class="section-index">12</span><h2>Branding, theme and languages</h2></div>
+            <p>Space &rarr; Settings is the rebrand surface. Nothing is compiled in.</p>
+
+            <h3>Site settings</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Group</th><th>Fields</th></tr></thead>
+                    <tbody>
+                        <tr><td>General</td><td>Site name, short name, legal name, tagline, description, site URL, copyright text.</td></tr>
+                        <tr><td>Branding &amp; media</td><td>Logo, dark logo, logo mark, favicon, Apple touch icon, OG image.</td></tr>
+                        <tr><td>Contact</td><td>Contact email, support email, phone, WhatsApp, address, city, country, postal code, timezone, business hours.</td></tr>
+                        <tr><td>Commerce</td><td>Currency code and symbol.</td></tr>
+                        <tr><td>Languages</td><td>Default language, enabled languages, right-to-left languages.</td></tr>
+                        <tr><td>SEO &amp; analytics</td><td>Default meta title and description, Google Analytics id, Plausible domain, Meta pixel id.</td></tr>
+                        <tr><td>Operations</td><td>Maintenance mode and message, announcement.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Editable copy can contain placeholders: <code>{brand}</code>, <code>{short}</code>, <code>{email}</code>, <code>{support}</code>, <code>{phone}</code>, <code>{city}</code>, <code>{country}</code> and <code>{year}</code>. They are resolved at render time.</p>
+
+            <h3>Theme settings</h3>
+            <p>Fonts (display, body, mono and the import URL), base size, line height, radius, dashboard accent, custom CSS, and every colour token for both themes:</p>
+            <p><code>primary_dark</code> <code>secondary_dark</code> <code>card_dark</code> <code>accent_color</code> <code>text_light</code> <code>text_gray</code> <code>bg</code> <code>bg_alt</code> <code>surface</code> <code>surface_2</code> <code>border</code> <code>text</code> <code>muted</code> <code>accent_soft</code></p>
+            <p>The defaults are the PIXA editorial palette: near-black surfaces, warm amber accent, Fraunces for display, Outfit for body and JetBrains Mono for labels. Both the public site and the console read the tokens.</p>
+
+            <h3>Social links</h3>
+            <p>One row per network with platform, label, handle, URL, icon, position and an active flag. They appear in the footer and anywhere the templates ask for social links.</p>
+
+            <h3>Menus</h3>
+            <p>Header, footer and legal menus are database rows. The seeded menus match the template; edit them as data when your navigation changes.</p>
+
+            <h3>Languages</h3>
+            <p>Enabled languages ship as English, French, Spanish, German, Portuguese and Arabic, with Arabic right-to-left. UI strings use Django's translation catalogs in <code>locale/</code>; content can override fields per language through the <code>translations</code> JSON map on publishable models. The language switcher writes the choice to <code>pixa_lang</code> and updates <code>lang</code> and <code>dir</code>.</p>
+
+            <h3>SEO</h3>
+            <p>Site-wide defaults live in Settings. Each page and publishable item adds its own title, description, OG image, canonical URL and noindex. The sitemap is served at <code>/sitemap.xml</code> and robots at <code>/robots.txt</code>.</p>
+
+            <h3>Maintenance mode</h3>
+            <p>When maintenance mode is on, visitors get a branded 503 page with your message, while Space, the account centre, authentication, health and static files stay reachable so the site can be fixed and signed into. For short-lived announcements use Banner Studio instead: banners are scheduled, targeted and measurable.</p>
+        </section>
+
+        <section class="section" id="deployment">
+            <div class="section-head"><span class="section-index">13</span><h2>Deployment and operations</h2></div>
+
+            <h3>Pre-flight checklist</h3>
+            <ul>
+                <li><code>DJANGO_DEBUG=False</code>, a strong <code>DJANGO_SECRET_KEY</code> and the real <code>DJANGO_ALLOWED_HOSTS</code>.</li>
+                <li>The public URL saved in Site settings, not only in <code>.env</code>.</li>
+                <li><code>DATABASE_URL</code> pointing at PostgreSQL, or a backed-up SQLite file.</li>
+                <li>Media on S3 and CloudFront, or a writable local media folder served by the web server.</li>
+                <li>An email provider configured and tested.</li>
+                <li>HTTPS, with <code>DJANGO_SECURE_SSL_REDIRECT</code> and HSTS on.</li>
+                <li>The Dakidarts installation activated in Space &rarr; License.</li>
+            </ul>
+
+            <h3>Release sequence</h3>
+<pre><code>pip install -r requirements.txt
+python manage.py check --deploy
+python manage.py migrate
+python manage.py collectstatic --noinput
+# restart the application server</code></pre>
+
+            <h3>Application server</h3>
+            <p>PIXA is a normal WSGI project. The Dakidarts deployment runs gunicorn on <code>127.0.0.1:8061</code> behind a reverse proxy:</p>
+<pre><code>gunicorn config.wsgi:application --bind 127.0.0.1:8061 --workers 3 --timeout 60</code></pre>
+            <p>Put nginx, Caddy or your platform proxy in front for TLS and to serve <code>/assets/</code> and <code>/media/</code> efficiently. Static files are collected into <code>staticfiles/</code> with <code>STATIC_URL=/assets/</code>.</p>
+
+            <h3>Health endpoints</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>URL</th><th>Use</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>/health/</code></td><td>Liveness. Answers without touching the database.</td></tr>
+                        <tr><td><code>/health/ready/</code></td><td>Readiness. Checks database and cache and records a sample.</td></tr>
+                        <tr><td><code>/space/health/</code></td><td>Human-readable history in Space.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <figure class="shot">
+                <a class="shot-open" href="assets/screenshots/health.png" data-lightbox data-caption="The health page in Space">
+                    <img src="assets/screenshots/health.png" alt="The Health page in Space: database, cache and edition cards marked ok, with the latest sample per component and a sampled history table." width="1440" height="900" loading="lazy">
+                </a>
+                <figcaption>Space / Health / readiness and sampled history</figcaption>
+            </figure>
+
+            <h3>Scheduled commands</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Command</th><th>What it does</th><th>Suggested cadence</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>publish_scheduled_pages</code></td><td>Publishes pages whose scheduled time has passed.</td><td>Every 5 minutes.</td></tr>
+                        <tr><td><code>send_scheduled_campaigns</code></td><td>Dispatches scheduled newsletter campaigns.</td><td>Every 5 minutes.</td></tr>
+                        <tr><td><code>send_cart_reminders</code></td><td>Sends abandoned-cart email.</td><td>Hourly or daily.</td></tr>
+                        <tr><td><code>license_check --heartbeat</code></td><td>Reports the installation to LicenseHub.</td><td>Daily (Dakidarts edition).</td></tr>
+                        <tr><td><code>license_check --updates</code></td><td>Checks for available releases.</td><td>Weekly.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>In production run each one with the project virtual environment, for example <code>cd /home/dakid/djapps/pixa &amp;&amp; .venv/bin/python manage.py publish_scheduled_pages</code>.</p>
+
+            <h3>Backups</h3>
+            <ul>
+                <li>Database: nightly dump, kept off the server.</li>
+                <li>Media: S3 versioning where available, or a copy of the local media folder.</li>
+                <li>Secrets: the <code>.env</code> file and <code>PIXA_FIELD_ENCRYPTION_KEY</code> must be backed up separately. Losing that key makes saved provider secrets unreadable.</li>
+            </ul>
+
+            <h3>Demo edition</h3>
+            <p>With <code>PIXA_EDITION=demo</code>, <code>DemoReadOnlyMiddleware</code> blocks every write and shows a read-only notice instead. The demo is an environment, not a separate buyer download.</p>
+
+            <h3>Building distribution archives</h3>
+<pre><code>python scripts/build_distribution.py --edition dakidarts</code></pre>
+            <p>The script copies the source without the virtualenv, database, media, docs, tests or internal tooling, writes the edition marker and creates <code>dist/pixa-dakidarts-1.0.0.zip</code>. Codester and demo builds prune <code>apps/licensing</code> and its middleware and routes.</p>
+
+            <h3>Verification</h3>
+<pre><code>.venv/bin/python manage.py test apps
+.venv/bin/python manage.py check
+.venv/bin/python manage.py makemigrations --check --dry-run</code></pre>
+        </section>
+
+        <section class="section" id="licensing">
+            <div class="section-head"><span class="section-index">14</span><h2>Licensing and editions</h2></div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Edition</th><th>Sold on</th><th>Behaviour</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Dakidarts</strong></td><td>dakidarts.com</td><td>LicenseHub enforced: Ed25519 certificate, domain-bound lease and offline grace.</td></tr>
+                        <tr><td><strong>Codester</strong></td><td>Codester</td><td>Marketplace licence only. The hub client and middleware are pruned.</td></tr>
+                        <tr><td><strong>Demo</strong></td><td>demo-pixa.dakidarts.com</td><td>Strictly read-only through the demo middleware.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Activating a Dakidarts installation</h3>
+            <ol>
+                <li>Sign in as an owner and open <code>/space/license/</code>.</li>
+                <li>Enter the licence key, for example <code>DK-PIXA-XXXX-XXXX-XXXX</code>.</li>
+                <li>Activate. PIXA sends the licence key, installation id, domain, environment, fingerprint, version and product code to LicenseHub.</li>
+                <li>The hub returns a certificate, public key, key id, policy and server time. PIXA verifies the Ed25519 signature before trusting any claim.</li>
+                <li>Keep the site domain consistent: the certificate is bound to it. A domain change needs the activation updated.</li>
+            </ol>
+
+            <h3>The certificate</h3>
+            <p>Certificates use the <code>dklh1.&lt;payload&gt;.&lt;signature&gt;</code> format. The payload carries the licence, activation, domain, product and expiry claims; the signature is checked against the configured hub public key. PIXA stores the certificate and public key so an already verified install keeps working while the hub is unreachable, for the offline grace window.</p>
+
+            <h3>Hub operations</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Operation</th><th>When it runs</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>activate</code></td><td>First activation with a licence key.</td></tr>
+                        <tr><td><code>verify</code></td><td>Regular validation of the stored certificate.</td></tr>
+                        <tr><td><code>heartbeat</code></td><td>Periodic check-in with version and domain.</td></tr>
+                        <tr><td><code>deactivate</code></td><td>Release the activation, for example before moving servers.</td></tr>
+                        <tr><td><code>updates/check</code></td><td>Ask whether a new release is available for this product and channel.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>What enforcement does</h3>
+            <ul>
+                <li>Until a signed certificate verifies for the bound domain and the valid lease or grace window, writes are blocked with HTTP 402 and Space reads are redirected to the licence page.</li>
+                <li>Enforcement is active in the Dakidarts edition in production. It is off in a debug source checkout, so local development needs no key.</li>
+                <li>The Codester edition has no hub client. The demo edition is read-only regardless.</li>
+            </ul>
+
+            <h3>Commands</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Command</th><th>Purpose</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>license_activate --key ...</code></td><td>Activate from the terminal.</td></tr>
+                        <tr><td><code>license_check</code></td><td>Verify the current certificate.</td></tr>
+                        <tr><td><code>license_check --heartbeat</code></td><td>Send a heartbeat.</td></tr>
+                        <tr><td><code>license_check --updates</code></td><td>Check for updates.</td></tr>
+                        <tr><td><code>license_status</code></td><td>Print the current status.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>API</h3>
+            <p>The licence console talks to <code>/api/license/</code>: <code>status/</code>, <code>activate/</code>, <code>validate/</code>, <code>heartbeat/</code>, <code>deactivate/</code> and <code>updates/</code>.</p>
+
+            <figure class="shot">
+                <a class="shot-open" href="assets/screenshots/license.png" data-lightbox data-caption="The licence console in Space">
+                    <img src="assets/screenshots/license.png" alt="The License page in Space: activation state, licence key input with an activate button, activations panel, LicenseHub settings and the validation log." width="1440" height="900" loading="lazy">
+                </a>
+                <figcaption>Space / License / activation, hub settings, validation log</figcaption>
+            </figure>
+        </section>
+
+        <section class="section" id="troubleshooting">
+            <div class="section-head"><span class="section-index">15</span><h2>Troubleshooting</h2></div>
+
+            <details>
+                <summary>The site loads without styles</summary>
+                <div class="details-body">
+                    <p>Debug mode serves static files from <code>assets/</code> and <code>static/</code>. In production run <code>python manage.py collectstatic --noinput</code> and confirm the proxy serves <code>/assets/</code> from <code>staticfiles/</code>. Check that <code>STATIC_URL</code> is still <code>/assets/</code>.</p>
+                </div>
+            </details>
+            <details>
+                <summary>Uploaded images are missing or return 404</summary>
+                <div class="details-body">
+                    <p>With local storage, confirm <code>MEDIA_ROOT</code> is writable and the web server serves <code>/media/</code>. With S3, open Space &rarr; Media &rarr; Storage &amp; CDN, run <strong>Test connection</strong>, then <strong>Sync</strong> to upload existing files. If the CDN domain is set, check that CloudFront can reach the bucket and invalidate after changes.</p>
+                </div>
+            </details>
+            <details>
+                <summary>Email never arrives</summary>
+                <div class="details-body">
+                    <p>The default backend is the console, which only prints email to the server log. Add and test a provider in Space &rarr; Newsletter &rarr; Providers, or configure <code>EMAIL_*</code>. Check the email log for a failed status and its error, and check that the sender domain is verified with the provider.</p>
+                </div>
+            </details>
+            <details>
+                <summary>I am locked out of Space</summary>
+                <div class="details-body">
+                    <p>Customers cannot enter Space by design. An owner can promote another account from <code>/space/team/</code> or with <code>python manage.py seed_pixa --username you@example.com</code>. If the licence does not verify, Space reads redirect to <code>/space/license/</code>; activate or restore the certificate there, or check the offline grace window.</p>
+                </div>
+            </details>
+            <details>
+                <summary>HTTP 402 on every save</summary>
+                <div class="details-body">
+                    <p>The Dakidarts licence is not valid: no certificate, wrong domain, expired lease or grace window used up. Open Space &rarr; License, check the status and validation log, and run <code>license_check</code> for a terminal view. Writes resume when the certificate verifies.</p>
+                </div>
+            </details>
+            <details>
+                <summary>Space is read-only with a demo notice</summary>
+                <div class="details-body">
+                    <p>The installation is running with <code>PIXA_EDITION=demo</code>. That is intentional: the public demo blocks writes. Run your own installation with the Dakidarts or Codester edition to edit content.</p>
+                </div>
+            </details>
+            <details>
+                <summary>The Studio says someone saved before you</summary>
+                <div class="details-body">
+                    <p>Another editor saved a newer draft version. Reload the page to take their version, or copy your changes and reapply them. The lock is a 20-minute lease; it is released when the other editor leaves or after it expires.</p>
+                </div>
+            </details>
+            <details>
+                <summary>A page returns 404 after I renamed it</summary>
+                <div class="details-body">
+                    <p>The CMS creates a redirect when a published path changes. Check Space &rarr; Redirects for the old path, and make sure the page is published, not only saved as a draft. Visibility and login requirements can also hide a page.</p>
+                </div>
+            </details>
+            <details>
+                <summary>Scheduled pages or campaigns did not go out</summary>
+                <div class="details-body">
+                    <p>They need cron. Run <code>publish_scheduled_pages</code> and <code>send_scheduled_campaigns</code> on a schedule, then check the page or campaign status. A failed campaign keeps its error on the record.</p>
+                </div>
+            </details>
+            <details>
+                <summary>Checkout has no card option</summary>
+                <div class="details-body">
+                    <p>No payment provider app is installed in this build, so checkout uses the manual flow: the order is saved and staff confirm payment in Space. A provider app registers its checkout through the catalog payment hook.</p>
+                </div>
+            </details>
+            <details>
+                <summary>A migration fails or the schema looks stale</summary>
+                <div class="details-body">
+                    <p>Run <code>python manage.py migrate</code>, then <code>python manage.py makemigrations --check --dry-run</code> to see whether code and database disagree. Restore the backup if a migration failed halfway, and never delete the database to "fix" a production install.</p>
+                </div>
+            </details>
+            <details>
+                <summary>A 500 error appears in Space</summary>
+                <div class="details-body">
+                    <p>With <code>DJANGO_DEBUG=True</code> the traceback is shown on screen. Otherwise read the application log. Check <code>/health/ready/</code> for database and cache problems, and <code>python manage.py check</code> for configuration errors.</p>
+                </div>
+            </details>
+        </section>
+
+        <section class="section" id="faq">
+            <div class="section-head"><span class="section-index">16</span><h2>FAQ</h2></div>
+
+            <details>
+                <summary>Do I need to know Django or Python to run PIXA?</summary>
+                <div class="details-body"><p>No for day-to-day operation: everything is in Space. You need basic server skills for installation and deployment, or help from whoever hosts the site.</p></div>
+            </details>
+            <details>
+                <summary>Can I rebrand it completely?</summary>
+                <div class="details-body"><p>Yes. Name, URL, contact details, socials, logos, favicon, fonts, colours, copy, languages and SEO defaults are database settings edited in Space. The templates never hard-code the brand.</p></div>
+            </details>
+            <details>
+                <summary>Do I need S3?</summary>
+                <div class="details-body"><p>No. Local disk is the default. S3 and CloudFront are for scale, durability or when multiple servers share media, and they can be enabled later from Space without a redeploy.</p></div>
+            </details>
+            <details>
+                <summary>Which languages are included?</summary>
+                <div class="details-body"><p>English, French, Spanish, German, Portuguese and Arabic, with Arabic right-to-left. Content fields can be overridden per language. UI strings live in Django catalogs under <code>locale/</code>.</p></div>
+            </details>
+            <details>
+                <summary>Can customers get into Space?</summary>
+                <div class="details-body"><p>No. Customers use <code>/account/</code>. Space is for owner, admin, staff and editor roles only.</p></div>
+            </details>
+            <details>
+                <summary>Is there a payment provider built in?</summary>
+                <div class="details-body"><p>The shop ships with a manual payment flow and a payment hook. A provider app registers its checkout without changing the shop pages. Check your edition's release notes for what is installed.</p></div>
+            </details>
+            <details>
+                <summary>How do I move to a new domain?</summary>
+                <div class="details-body"><p>Change the public URL in Site settings and in <code>.env</code>, update <code>DJANGO_ALLOWED_HOSTS</code>, configure the web server and TLS, then update the licence activation because the certificate is bound to the domain.</p></div>
+            </details>
+            <details>
+                <summary>What is the difference between the editions?</summary>
+                <div class="details-body"><p>Dakidarts enforces LicenseHub, Codester uses the marketplace licence without the hub client, and Demo is a read-only preview environment. The product is otherwise the same source tree.</p></div>
+            </details>
+            <details>
+                <summary>Where do I change the navigation?</summary>
+                <div class="details-body"><p>The header, footer and legal menus are <code>Menu</code> rows. The seeded menus match the template; edit them as data when links change. An empty header menu falls back to published pages.</p></div>
+            </details>
+            <details>
+                <summary>How do I update PIXA?</summary>
+                <div class="details-body"><p>Back up the database and media, install the new requirements, run migrations and collectstatic, restart the application server, and check <code>/health/ready/</code> and Space &rarr; Health afterwards. The licence command <code>license_check --updates</code> reports available releases.</p></div>
+            </details>
+        </section>
+    </main>
+</div>
+
+<footer class="footer">
+    <div class="footer__inner">
+        <span><strong>PIXA</strong> Documentation</span>
+        <span>Version 1.0.0 / Django 6.1</span>
+        <span>pixa.dakidarts.com / demo-pixa.dakidarts.com</span>
+        <span>Dakidarts edition</span>
+    </div>
+</footer>
+
+<script src="assets/js/docs.js"></script>
+</body>
+</html>

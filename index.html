@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PIXA Documentation / Overview</title>
+    <meta name="description" content="Buyer documentation for PIXA: the photography studio platform with a visual CMS Studio, Banner Studio, Email Studio, media library with S3 and CloudFront, shop, services workspace, Space console and LicenseHub editions.">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="https://pixa.dakidarts.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PIXA Documentation">
+    <meta property="og:title" content="PIXA Documentation / Overview">
+    <meta property="og:description" content="Everything a studio needs to run PIXA: install it, brand it, publish pages, sell products, take briefs, send email and move media to S3 and CloudFront.">
+    <meta property="og:url" content="https://pixa.dakidarts.com/">
+    <meta property="og:image" content="https://pixa.dakidarts.com/assets/screenshots/public-home.png">
+    <meta property="og:image:alt" content="The PIXA public website home page in dark theme.">
+    <meta property="og:locale" content="en">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PIXA Documentation / Overview">
+    <meta name="twitter:description" content="Buyer documentation for the PIXA photography studio platform.">
+    <meta name="twitter:image" content="https://pixa.dakidarts.com/assets/screenshots/public-home.png">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Outfit:wght@200..800&amp;display=swap">
+    <link rel="stylesheet" href="assets/css/docs.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://pixa.dakidarts.com/#website",
+                "url": "https://pixa.dakidarts.com/",
+                "name": "PIXA Documentation",
+                "description": "Buyer documentation for the PIXA photography studio platform.",
+                "inLanguage": "en"
+            },
+            {
+                "@type": "SoftwareApplication",
+                "name": "PIXA",
+                "applicationCategory": "BusinessApplication",
+                "operatingSystem": "Web",
+                "softwareVersion": "1.0.0",
+                "description": "A dynamically branded photography studio platform with a visual CMS, commerce, services, email tools and licensing.",
+                "url": "https://pixa.dakidarts.com/",
+                "publisher": {"@type": "Organization", "name": "Dakidarts"}
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+    <div class="topbar__inner">
+        <a class="brand" href="index.html" aria-label="PIXA documentation home">
+            <span class="brand__mark" aria-hidden="true">
+                <svg viewBox="0 0 64 64" focusable="false">
+                    <circle cx="32" cy="32" r="25" fill="none" stroke="#f39c12" stroke-opacity=".45" stroke-width="2.5"></circle>
+                    <path d="M43 32 L37.5 41.5 L26.5 41.5 L21 32 L26.5 22.5 L37.5 22.5 Z" fill="none" stroke="#f39c12" stroke-width="3.5" stroke-linejoin="round"></path>
+                    <g stroke="#f39c12" stroke-width="4" stroke-linecap="round">
+                        <line x1="43" y1="32" x2="52.8" y2="44"></line>
+                        <line x1="37.5" y1="41.5" x2="37.5" y2="56.6"></line>
+                        <line x1="26.5" y1="41.5" x2="11.9" y2="45.3"></line>
+                        <line x1="21" y1="32" x2="11.2" y2="20"></line>
+                        <line x1="26.5" y1="22.5" x2="26.5" y2="7.4"></line>
+                        <line x1="37.5" y1="22.5" x2="52.1" y2="18.7"></line>
+                    </g>
+                </svg>
+            </span>
+            <span class="brand__text"><strong>PIXA</strong><span>Documentation</span></span>
+        </a>
+        <div class="topbar__tools">
+            <label class="search" for="doc-search">
+                <svg class="search__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                <input id="doc-search" type="search" placeholder="Search the docs" autocomplete="off" data-doc-search>
+            </label>
+            <span class="pill">v1.0.0</span>
+            <span class="pill pill--accent">Django 6.1</span>
+            <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="sidenav">
+                <span class="menu-toggle__bars" aria-hidden="true"></span> Menu
+            </button>
+        </div>
+    </div>
+</header>
+
+<div class="shell">
+    <aside class="sidenav" id="sidenav" data-sidenav aria-label="Documentation navigation">
+        <p class="sidenav__label">PIXA manual</p>
+        <p class="sidenav__meta">Version 1.0.0 / Django 6.1</p>
+
+        <p class="sidenav__group">Start</p>
+        <a href="index.html" aria-current="page">Overview</a>
+        <a href="features.html">Feature catalogue</a>
+
+        <p class="sidenav__group">Manual</p>
+        <a href="manual.html">Operator manual</a>
+        <a class="sidenav__sub" href="manual.html#install">Installation</a>
+        <a class="sidenav__sub" href="manual.html#space">The Space console</a>
+        <a class="sidenav__sub" href="manual.html#studio">CMS and Studio</a>
+        <a class="sidenav__sub" href="manual.html#media">Media and CDN</a>
+        <a class="sidenav__sub" href="manual.html#commerce">Commerce</a>
+        <a class="sidenav__sub" href="manual.html#email">Email</a>
+        <a class="sidenav__sub" href="manual.html#deployment">Deployment</a>
+        <a class="sidenav__sub" href="manual.html#troubleshooting">Troubleshooting</a>
+
+        <p class="sidenav__group">Release</p>
+        <a href="changelog.html">Changelog</a>
+
+        <div class="sidenav__foot">
+            <a class="sidenav__cta" href="manual.html#quick-start">Quick start</a>
+        </div>
+    </aside>
+
+    <main class="main" id="main">
+        <div class="hero">
+            <p class="kicker">Buyer documentation / v1.0.0</p>
+            <h1>PIXA, documented <em>end to end.</em></h1>
+            <p class="summary">A photography and videography studio platform for people who care how the work looks: a public site, a visual CMS, a Space console, commerce, services and email, all brandable from one settings screen.</p>
+            <div class="meta-strip">
+                <span class="pill">Django 6.1</span>
+                <span class="pill">UUID-first</span>
+                <span class="pill">6 languages</span>
+                <span class="pill">Dark + light</span>
+                <span class="pill pill--accent">3 editions</span>
+            </div>
+            <div class="hero__actions">
+                <a class="btn" href="manual.html#install">Start with the manual</a>
+                <a class="btn btn--ghost" href="features.html">See everything inside</a>
+            </div>
+        </div>
+
+        <figure class="shot">
+            <a class="shot-open" href="assets/screenshots/public-home.png" data-lightbox data-caption="The PIXA public home page in dark theme">
+                <img src="assets/screenshots/public-home.png" alt="The PIXA public home page: navigation, hero reading Chasing light, framing stories, and the studio's latest work below." width="1440" height="900" loading="eager">
+            </a>
+            <figcaption>The public site / rendered by the CMS from published pages</figcaption>
+        </figure>
+
+        <section class="section" id="at-a-glance">
+            <div class="section-head"><span class="section-index">01</span><h2>At a glance</h2></div>
+            <p>PIXA is the marketing site of a photography and videography studio, plus the studio behind it. The public pages, the Space console, the Studio editor, the shop, the services workspace and the email tools are one Django project. The static HTML template at the repository root is the design source; the running product is rendered from <code>templates/</code> and database content.</p>
+            <p>Nothing about the brand is hard-coded. Site name, URL, contact details, socials, logos, fonts, colours, languages and SEO defaults live in <strong>SiteSettings</strong>, <strong>ThemeSettings</strong>, <strong>SocialLink</strong> and <strong>Menu</strong>, and are edited in <code>/space/settings/</code> without touching Python, templates or CSS.</p>
+
+            <div class="cards">
+                <a class="card" href="manual.html#space">
+                    <strong>One console for the studio</strong>
+                    <span>Pages, media, products, orders, services, email, banners, people, settings, health and the licence, grouped the way the work actually happens.</span>
+                    <span class="card__meta">/space/</span>
+                </a>
+                <a class="card" href="manual.html#studio">
+                    <strong>Draft first, publish deliberately</strong>
+                    <span>The Studio edits a JSON draft with version tokens and autosave. Publishing copies it to live rows and captures a revision you can restore.</span>
+                    <span class="card__meta">/space/editor/</span>
+                </a>
+                <a class="card" href="features.html#commerce">
+                    <strong>Shop and services in one product</strong>
+                    <span>Products, carts, orders and returns next to service briefs, proposals, deliverables and invoices with public token links.</span>
+                    <span class="card__meta">/shop/ /services/</span>
+                </a>
+                <a class="card" href="features.html#media-storage">
+                    <strong>Local disk or S3 and CloudFront</strong>
+                    <span>Switch media storage at runtime from Space, without a redeploy. Test the bucket, sync existing files and invalidate the CDN.</span>
+                    <span class="card__meta">/space/media/storage/</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="section" id="quick-start">
+            <div class="section-head"><span class="section-index">02</span><h2>Quick start</h2></div>
+            <p>You need Python 3.12 or newer. SQLite is the default database; PostgreSQL is supported through <code>DATABASE_URL</code>. No Node.js, bundler or build step is required.</p>
+<pre><code>python3 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+
+# create .env in the project root with at least:
+# DJANGO_SECRET_KEY=...
+# PIXA_SITE_URL=http://127.0.0.1:8061
+
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py seed_pixa
+python manage.py runserver 8061</code></pre>
+            <p>Open <code>http://127.0.0.1:8061/</code> for the public site, <code>/account/</code> for the customer account centre and <code>/space/</code> for the Space console. <code>seed_pixa</code> is idempotent: it fills in the template's pages, menus, socials and email templates and leaves existing rows alone. Pass <code>--no-pages</code> to skip page seeding, or <code>--username you@example.com</code> to promote an existing account to owner.</p>
+            <div class="note">
+                <strong>Reading this from the archive</strong>
+                <p>The full sequence, every environment variable and the production checklist are in the <a href="manual.html#install">operator manual</a>.</p>
+            </div>
+        </section>
+
+        <section class="section" id="inside">
+            <div class="section-head"><span class="section-index">03</span><h2>What is inside</h2></div>
+            <div class="cards">
+                <a class="card" href="features.html#cms-studio">
+                    <strong>CMS Studio</strong>
+                    <span>A visual page editor with a block registry, live device preview, inspector, revisions and presets.</span>
+                </a>
+                <a class="card" href="features.html#banner-studio">
+                    <strong>Banner Studio</strong>
+                    <span>Announcement bars, inline strips and popups with templates, targeting, scheduling and click telemetry.</span>
+                </a>
+                <a class="card" href="features.html#email-studio">
+                    <strong>Email Studio</strong>
+                    <span>Block email templates, transactional overrides, campaigns, lists, segments and provider adapters.</span>
+                </a>
+                <a class="card" href="features.html#media-storage">
+                    <strong>Media + S3/CloudFront</strong>
+                    <span>A media library with folders, variants and trash, plus runtime storage and CDN configuration.</span>
+                </a>
+                <a class="card" href="features.html#commerce">
+                    <strong>Products and shop</strong>
+                    <span>Catalogue, discounts, reviews, cart, checkout, wishlist, orders, invoices and returns.</span>
+                </a>
+                <a class="card" href="features.html#services">
+                    <strong>Services workspace</strong>
+                    <span>Services, packages, briefs, proposals, engagements, deliverables, invoices and bookings.</span>
+                </a>
+                <a class="card" href="features.html#space-console">
+                    <strong>Space console</strong>
+                    <span>The operational heart: grouped navigation, generic resource lists, settings, team and health.</span>
+                </a>
+                <a class="card" href="features.html#account-centre">
+                    <strong>Account centre</strong>
+                    <span>The customer side of the studio: profile, addresses, security, orders and downloads.</span>
+                </a>
+                <a class="card" href="features.html#licensing">
+                    <strong>Licensing</strong>
+                    <span>Dakidarts, Codester and demo editions with the LicenseHub client, certificate checks and offline grace.</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="section" id="editions">
+            <div class="section-head"><span class="section-index">04</span><h2>Editions and demo</h2></div>
+            <p>Three editions ship from one source tree, selected by the edition marker in <code>config/edition.py</code> or <code>PIXA_EDITION</code> in the environment.</p>
+            <div class="cards">
+                <div class="card">
+                    <strong>Dakidarts</strong>
+                    <span>Sold on dakidarts.com. LicenseHub enforcement is active in production: a signed certificate, a domain-bound lease and an offline grace window.</span>
+                    <span class="card__meta">Ed25519 certificate / dklh1</span>
+                </div>
+                <div class="card">
+                    <strong>Codester</strong>
+                    <span>Sold on Codester. The marketplace licence applies and the LicenseHub client and its middleware are pruned from the build.</span>
+                    <span class="card__meta">No hub lock</span>
+                </div>
+                <div class="card">
+                    <strong>Demo</strong>
+                    <span>The public preview at demo-pixa.dakidarts.com. Strictly read-only through the demo middleware: explore everything, change nothing.</span>
+                    <span class="card__meta">Read-only environment</span>
+                </div>
+                <div class="card">
+                    <strong>Source checkout</strong>
+                    <span>The development checkout is permissive. <code>LICENSE_ENFORCEMENT</code> is off while <code>DEBUG</code> is on, so local work never needs a licence.</span>
+                    <span class="card__meta">DEBUG=true</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="documentation-map">
+            <div class="section-head"><span class="section-index">05</span><h2>Explore the documentation</h2></div>
+            <div class="cards">
+                <a class="card" href="manual.html">
+                    <strong>Operator manual</strong>
+                    <span>Installation, settings, every Space surface, storage, commerce, email, deployment, troubleshooting and FAQ.</span>
+                </a>
+                <a class="card" href="features.html">
+                    <strong>Feature catalogue</strong>
+                    <span>The nine product areas with what each one does and where it lives.</span>
+                </a>
+                <a class="card" href="changelog.html">
+                    <strong>Changelog</strong>
+                    <span>What ships in 1.0.0, grouped by area.</span>
+                </a>
+                <a class="card" href="manual.html#faq">
+                    <strong>FAQ</strong>
+                    <span>Short answers to the questions buyers ask first.</span>
+                </a>
+            </div>
+        </section>
+    </main>
+</div>
+
+<footer class="footer">
+    <div class="footer__inner">
+        <span><strong>PIXA</strong> Documentation</span>
+        <span>Version 1.0.0 / Django 6.1</span>
+        <span>pixa.dakidarts.com / demo-pixa.dakidarts.com</span>
+        <span>Dakidarts edition</span>
+    </div>
+</footer>
+
+<script src="assets/js/docs.js"></script>
+</body>
+</html>
