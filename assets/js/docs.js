@@ -143,6 +143,29 @@
         sections.forEach(function (section) { observer.observe(section); });
     }
 
+    /* ---- Reading progress bar --------------------------------------------- */
+    var progress = document.createElement('div');
+    progress.className = 'doc-progress';
+    progress.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(progress);
+
+    var progressTicking = false;
+    function paintProgress() {
+        var doc = document.documentElement;
+        var max = doc.scrollHeight - window.innerHeight;
+        var ratio = max > 0 ? Math.min(1, Math.max(0, window.pageYOffset / max)) : 0;
+        progress.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+        progressTicking = false;
+    }
+    window.addEventListener('scroll', function () {
+        if (!progressTicking) {
+            progressTicking = true;
+            window.requestAnimationFrame(paintProgress);
+        }
+    }, { passive: true });
+    window.addEventListener('resize', paintProgress);
+    paintProgress();
+
     /* ---- Screenshot lightbox ---------------------------------------------- */
     var triggers = $$('[data-lightbox]');
     if (triggers.length && typeof HTMLDialogElement !== 'undefined' && 'showModal' in HTMLDialogElement.prototype) {

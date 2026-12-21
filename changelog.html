@@ -148,7 +148,7 @@
                 <li>CMS with pages, blocks, menus, revisions, editing locks and section presets.</li>
                 <li>22 registered block types with server-side validation and sanitising.</li>
                 <li>Draft and publish pipeline with version tokens, conflict handling, signed previews and scheduled publishing.</li>
-                <li>The Studio editor with layers, live preview, schema inspector, autosave, undo and redo, history and page settings.</li>
+                <li>The Studio editor with layers, live preview, schema inspector, autosave, undo and redo, and a fully wired left rail: Sections, Theme tokens, SEO &amp; sharing (including Open Graph fields and social image), History and Page settings.</li>
                 <li>Studio JSON API for documents, drafts, publish, revisions, locks, presets, export and import.</li>
                 <li><code>seed_pixa</code> builds the template's 25 pages, menus, socials and email templates through the real publishing pipeline.</li>
             </ul>
@@ -162,9 +162,10 @@
 
             <h3>Media and storage</h3>
             <ul>
-                <li>Media library with folders, uploads, thumbnails, variants, metadata, focal points, tags, favourites, usage tracking and trash with restore and purge.</li>
-                <li>Shared media picker across the Studio, banners, products, services and email blocks.</li>
-                <li>Runtime-selectable local or S3 storage, S3-compatible endpoints, CDN domains, signed URLs, cache control, connection tests, CDN sync and CloudFront invalidation.</li>
+                <li>Media library with folders, multi-file uploads, thumbnails, variants, metadata, focal points, tags, favourites, usage tracking, bulk actions and trash with restore and purge.</li>
+                <li>Right-side asset drawer with telemetry, editable metadata, focal point, variant previews, usage rows, activity history and actions (copy URL/embed, download, archive, restore, purge).</li>
+                <li>Shared media picker across the Studio, banners (image and video), products, services and email blocks, with automatic alt text and live preview updates.</li>
+                <li>Runtime-selectable local or S3 storage, S3-compatible endpoints, CloudFront domains, signed URLs, cache control, connection tests, local-to-CDN sync (UI and management command), CloudFront invalidation and CDN-only public serving.</li>
             </ul>
 
             <h3>Commerce</h3>
@@ -172,7 +173,8 @@
                 <li>Catalogue with categories, tags, product media, pricing, stock, reviews and discounts.</li>
                 <li>Cart, checkout, wishlist, order pages with access tokens, invoices and return requests.</li>
                 <li>Order desk in Space with payment, fulfilment, tracking, notes and returns.</li>
-                <li>Manual payment flow plus a pluggable provider hook. No payment provider app is installed in this build.</li>
+                <li>Payments app with hosted checkout for Stripe, PayPal, Paystack and Flutterwave, encrypted provider credentials, connection tests, signed and idempotent webhooks, return-page verification, partial/full refunds and manual payment records.</li>
+                <li>Payments console with payment list and detail, webhook event log and pruning, provider configuration and owner-only refund controls.</li>
             </ul>
 
             <h3>Services</h3>
@@ -184,16 +186,17 @@
 
             <h3>Email and marketing</h3>
             <ul>
-                <li>Email Studio with block templates, live preview, transactional overrides and a starter library.</li>
+                <li>Email Studio with rich WYSIWYG block templates matching the CMS editor, media-library image picker, live preview, transactional overrides and image-ready campaign designs.</li>
+                <li>Real rendered previews on every Email Studio template card and seeded editable designs for every built-in transactional and notification email.</li>
                 <li>Lists with double opt-in, subscribers with import and export, segments, provider adapters for SMTP, SendGrid, Mailgun, Postmark, SES and console.</li>
                 <li>Campaigns with send, schedule, cancel and report, first-party open and click tracking, provider webhooks and a delivery log.</li>
-                <li>Banner Studio with 12 templates, path targeting, scheduling, translations and impression and click telemetry.</li>
+                <li>Banner Studio with announcement, inline and popup templates (including image and video popups), rich WYSIWYG body editor, path targeting, scheduling, translations and impression and click telemetry.</li>
             </ul>
 
             <h3>Space and the account centre</h3>
             <ul>
-                <li>Space console with an overview, console search, grouped navigation, generic resource lists, settings, team, health and licence surfaces.</li>
-                <li>Customer account centre with overview, profile, addresses and security.</li>
+                <li>Space console with an overview, console search, grouped navigation, generic resource lists, settings, team, health and licence surfaces — on a theme-aware sidebar that uses the PIXA logo in both dark and light modes.</li>
+                <li>Customer account centre redesigned with a profile photo, sticky left navigation, overview with counters, recent orders, addresses and security activity.</li>
                 <li>Email-first authentication with registration and the full password reset cycle.</li>
             </ul>
 
@@ -215,10 +218,10 @@
         <section class="section" id="notes">
             <div class="section-head"><span class="section-index">02</span><h2>Notes for this release</h2></div>
             <ul>
-                <li>The shop uses the manual payment flow unless a payment provider app is installed.</li>
-                <li>Optional Space modules (analytics, notifications, support, taxonomy) only appear in the navigation when their app is installed in the build.</li>
+                <li>Payment providers are off until credentials are saved in Space &rarr; Payments &rarr; Providers; the manual bank-transfer flow always remains available.</li>
+                <li>Navigation links only appear when their surface exists in the build.</li>
                 <li>The demo edition is read-only by design; it is an environment, not a separate buyer download.</li>
-                <li>Media stays on local disk until a bucket is configured in Space &rarr; Media &rarr; Storage &amp; CDN.</li>
+                <li>Media stays on local disk until storage is configured in Space &rarr; Media &rarr; Storage &amp; CDN; local files can then be synced to S3 and served through CloudFront.</li>
             </ul>
         </section>
 

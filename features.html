@@ -142,15 +142,29 @@
             <p class="feature__summary">A page editor where the structure is the interface. Pages are made of registered blocks; the editor, the validator and the public renderer all read the same schema.</p>
             <ul>
                 <li><strong>22 block types</strong> across Intro, Editorial, Showcase, Commerce, Services, Contact &amp; conversion and Detail bindings: heroes, prose, coverflow, project and journal grids, galleries, stats, about, testimonials, FAQ, team, product and service grids, detail bindings, related posts, contact, CTA and newsletter bands.</li>
-                <li><strong>Three panes</strong>: layers for adding, reordering, duplicating, hiding and deleting blocks; a live device-scaled preview; and a schema-driven inspector.</li>
+                <li><strong>Left rail</strong>: Sections (layers for adding, reordering, duplicating, hiding and deleting), Theme tokens, SEO &amp; sharing, History and Page settings — all wired end to end.</li>
+                <li><strong>Live canvas</strong>: a device-scaled preview that reflects the draft, plus a schema-driven inspector with the shared rich WYSIWYG editor and media-library picker.</li>
                 <li><strong>Drafts are separate from live rows.</strong> The editor writes a JSON document to <code>Page.draft_snapshot</code> with a version token; publishing copies it into live <code>PageBlock</code> rows and captures a <code>PageRevision</code>.</li>
                 <li><strong>Autosave, undo and redo</strong>, a conflict dialog when someone saved before you, and a discard action for the current draft.</li>
                 <li><strong>Preview, history and settings</strong> in the toolbar, plus export, import, duplicate and scheduled publishing.</li>
                 <li><strong>Section presets</strong> you can save, apply and favourite, and a searchable section library with live previews.</li>
                 <li><strong>Editing locks</strong>: a 20-minute lease per page, released when you leave.</li>
-                <li><strong>Per-page SEO</strong>: title, description, OG image, canonical URL, noindex, plus path, visibility, layout, custom CSS and translations.</li>
+                <li><strong>Per-page SEO &amp; sharing</strong>: SEO title, meta description, canonical URL, Open Graph title and description, social image from the media library, noindex, sitemap and site-search switches, plus path, visibility, layout, custom CSS and translations.</li>
+                <li><strong>Theme rail</strong>: light and dark brand, accent and background tokens, fonts, radius, default theme and custom CSS saved from the editor.</li>
             </ul>
-            <div class="gallery gallery--single">
+            <div class="gallery">
+                <figure class="shot">
+                    <a class="shot-open" href="assets/screenshots/cms-studio.png" data-lightbox data-caption="CMS Studio: the About page with its live preview and section rail">
+                        <img src="assets/screenshots/cms-studio.png" alt="The PIXA CMS Studio editing the About page: left rail with Sections, Theme, SEO, History and Settings; live page preview in the centre; block inspector on the right." width="1440" height="900" loading="lazy">
+                    </a>
+                    <figcaption>Studio / sections, live preview and inspector</figcaption>
+                </figure>
+                <figure class="shot">
+                    <a class="shot-open" href="assets/screenshots/cms-seo.png" data-lightbox data-caption="The SEO &amp; sharing rail with search preview and social fields">
+                        <img src="assets/screenshots/cms-seo.png" alt="The CMS Studio SEO rail: search result preview card, SEO title, meta description, canonical URL, social title and image picker." width="1440" height="900" loading="lazy">
+                    </a>
+                    <figcaption>SEO rail / title, description, canonical, social image and preview</figcaption>
+                </figure>
                 <figure class="shot">
                     <a class="shot-open" href="assets/screenshots/space-pages.png" data-lightbox data-caption="Pages in the Space console">
                         <img src="assets/screenshots/space-pages.png" alt="The Pages list in Space: counters for all documents, published, drafts and unpublished changes, with a searchable table of pages and row actions." width="1440" height="900" loading="lazy">
@@ -165,18 +179,25 @@
             <div class="feature__head"><span class="feature__num">02</span><h2>Banner Studio</h2></div>
             <p class="feature__summary">Scheduled announcement bars, inline strips and popup campaigns with templates, path targeting and click telemetry.</p>
             <ul>
-                <li><strong>12 templates</strong> in three families: announcement bars, strips and inline promos, and popups (card, lead magnet, offer, editorial, booking and notice).</li>
-                <li><strong>WYSIWYG editor</strong> with a live preview at desktop, tablet and mobile widths, a layer list and an inspector for content, actions, media and behaviour, design and delivery.</li>
-                <li><strong>Targeting and scheduling</strong>: start and end dates, path prefixes, display frequency, dismissible or persistent, image and image position.</li>
+                <li><strong>16 templates</strong> in three families: announcement bars, strips and inline promos, and popups — including image popups and dedicated <strong>video popups</strong> alongside the inline video strip.</li>
+                <li><strong>WYSIWYG editor</strong> with the full CMS-style toolbar, selection-preserving inspector, live preview at desktop, tablet and mobile widths, layer list and content, actions, media/video, behaviour, design and delivery panels.</li>
+                <li><strong>Media</strong>: image and video fields pick from the media library (or accept a URL); the image doubles as the video poster frame, and sanitised video renders muted, autoplaying and looping inline.</li>
+                <li><strong>Targeting and scheduling</strong>: start and end dates, path prefixes, display frequency, dismissible or persistent, image position and popup delay.</li>
                 <li><strong>Telemetry</strong>: impressions and clicks are recorded per banner through public tracking endpoints.</li>
                 <li><strong>Translations</strong> per banner and a preview route for unsaved drafts.</li>
             </ul>
-            <div class="gallery gallery--single">
+            <div class="gallery">
                 <figure class="shot">
-                    <a class="shot-open" href="assets/screenshots/banner-editor.png" data-lightbox data-caption="Banner Studio: template, live preview and inspector">
-                        <img src="assets/screenshots/banner-editor.png" alt="The Banner Studio editor: banner builder with templates on the left, a live preview of an announcement bar in the centre and a heading inspector on the right." width="1440" height="900" loading="lazy">
+                    <a class="shot-open" href="assets/screenshots/banner-list.png" data-lightbox data-caption="Banners in Space with rich rendered previews, state and telemetry">
+                        <img src="assets/screenshots/banner-list.png" alt="The Banners list in Space with rendered preview thumbnails, template and placement chips, live or draft state and impression and click counts." width="1440" height="900" loading="lazy">
                     </a>
-                    <figcaption>Banner Studio / content, actions, media, design and delivery in one inspector</figcaption>
+                    <figcaption>Banners / rendered previews, targeting state and performance</figcaption>
+                </figure>
+                <figure class="shot">
+                    <a class="shot-open" href="assets/screenshots/banner-editor.png" data-lightbox data-caption="Banner Studio: template, layers, live preview and inspector">
+                        <img src="assets/screenshots/banner-editor.png" alt="The Banner Studio editor: layer rail and templates on the left, a live popup preview in the centre and a heading inspector on the right." width="1440" height="900" loading="lazy">
+                    </a>
+                    <figcaption>Banner Studio / content, actions, image or video, design and delivery</figcaption>
                 </figure>
             </div>
             <p class="feature__where">Lives at /space/banners/ / rendered by the public banner partials</p>
@@ -186,19 +207,26 @@
             <div class="feature__head"><span class="feature__num">03</span><h2>Email Studio</h2></div>
             <p class="feature__summary">Reusable campaign and transactional email layouts built from blocks, sent through the provider you choose.</p>
             <ul>
-                <li><strong>Block editor</strong> with a palette for headings, eyebrows, paragraphs, images, buttons, quotes, callouts, columns, dividers, spacers, signatures and footers, plus a live preview and inspector.</li>
-                <li><strong>Template library</strong> for campaigns and transactional overrides. A template with a stable key and <em>use for transactional</em> enabled replaces the built-in email for that key at runtime.</li>
+                <li><strong>Rich block editor</strong> with the same WYSIWYG toolbar as the CMS Studio (bold, italic, underline, headings, lists, quote, link, unlink, clear formatting, HTML source), a palette for headings, eyebrows, paragraphs, images, buttons, quotes, callouts, columns, dividers, spacers, signatures and footers, plus a live preview and inspector.</li>
+                <li><strong>Media library images</strong>: pick an image for any image block from the media library, with alt text and live preview, or enter an external URL.</li>
+                <li><strong>Template library</strong> with real rendered previews on every card and many image-ready campaign designs. Every built-in transactional and notification email is seeded and editable; a template with a stable key and <em>use for transactional</em> enabled replaces the built-in email for that key at runtime.</li>
                 <li><strong>Provider adapters</strong> for SMTP, SendGrid, Mailgun, Postmark, Amazon SES and the console backend, each with a test action and a default flag.</li>
                 <li><strong>Audience</strong>: lists with double opt-in, subscribers with import and export, segments with rules, and a full email log.</li>
                 <li><strong>Campaigns</strong>: create, send, schedule, cancel and report. Opens and clicks are tracked first-party, with webhooks for provider events.</li>
                 <li><strong>Public flows</strong> for subscribe, confirm, unsubscribe and tracking pixels and links.</li>
             </ul>
-            <div class="gallery gallery--single">
+            <div class="gallery">
                 <figure class="shot">
-                    <a class="shot-open" href="assets/screenshots/email-studio.png" data-lightbox data-caption="Email Studio: the template library">
-                        <img src="assets/screenshots/email-studio.png" alt="The Email Studio template library in Space: filters for type and status, and preview cards for campaign and transactional email templates with edit, preview and use-in-campaign actions." width="1440" height="900" loading="lazy">
+                    <a class="shot-open" href="assets/screenshots/email-studio.png" data-lightbox data-caption="Email Studio: every template card shows a real rendered preview">
+                        <img src="assets/screenshots/email-studio.png" alt="The Email Studio template library in Space: filters for type and status, and cards with real rendered email previews, subjects and edit, preview and use-in-campaign actions." width="1440" height="900" loading="lazy">
                     </a>
-                    <figcaption>Email Studio / template cards with type, status and block count</figcaption>
+                    <figcaption>Email Studio / rendered previews on every template card</figcaption>
+                </figure>
+                <figure class="shot">
+                    <a class="shot-open" href="assets/screenshots/email-editor.png" data-lightbox data-caption="The rich email editor with block structure, inspector and live preview">
+                        <img src="assets/screenshots/email-editor.png" alt="The PIXA email editor: block structure rail on the left, rich text block inspector and live rendered email preview in the centre." width="1440" height="900" loading="lazy">
+                    </a>
+                    <figcaption>Email editor / blocks, WYSIWYG inspector and live preview</figcaption>
                 </figure>
             </div>
             <p class="feature__where">Lives at /space/newsletter/ / Space is where templates, lists, providers and campaigns are managed</p>
@@ -208,25 +236,32 @@
             <div class="feature__head"><span class="feature__num">04</span><h2>Media + S3/CloudFront</h2></div>
             <p class="feature__summary">One library for every image, video and file used across the public site, the Studio, the shop, services, banners and email, with storage that can move to the CDN at runtime.</p>
             <ul>
-                <li><strong>Library</strong>: folders, uploads, thumbnails and generated variants, title, alt text, caption, tags and a focal point, public or private, favourites, checksums and usage counts.</li>
-                <li><strong>Safe deletion</strong>: assets go to the trash, can be restored, and are only purged from disk when you ask for it.</li>
-                <li><strong>Media picker</strong> shared by Studio image fields, banner images, product covers, service images and email image blocks.</li>
-                <li><strong>Runtime storage</strong>: automatic, local disk only, or Amazon S3. Configure bucket, region, endpoint URL for R2, MinIO or Spaces, access keys, CDN domain, key prefix, signed URLs and cache control from Space.</li>
-                <li><strong>CloudFront controls</strong>: test the bucket, sync existing local media, and create an invalidation for the distribution ID.</li>
+                <li><strong>Library</strong>: folders, multi-file uploads, thumbnails and generated variants, title, alt text, caption, tags and a focal point, public or private, favourites, checksums, aspect ratio, usage counts and downloads.</li>
+                <li><strong>Rich asset drawer</strong>: right-side telemetry and actions — preview, metadata, focal point, variants, usage rows, activity history, copy URL/embed, download, archive, restore and purge.</li>
+                <li><strong>Safe deletion &amp; bulk actions</strong>: trash and restore, plus bulk favourite, visibility, folder moves and purge.</li>
+                <li><strong>Media picker</strong> shared by Studio image fields, banner image/video fields, product covers, service images and email image blocks, with automatic alt text and live preview updates.</li>
+                <li><strong>Runtime storage</strong>: automatic, local disk only, or Amazon S3. Configure bucket, region, endpoint URL for R2, MinIO or Spaces, access keys, CDN domain, key prefix, signed URLs, CDN-only serving and cache control from Space.</li>
+                <li><strong>CloudFront controls</strong>: test the bucket, sync existing local media (UI and management command), and create an invalidation for the distribution ID.</li>
                 <li><strong>Secrets at rest</strong>: provider and storage secrets are encrypted with <code>PIXA_FIELD_ENCRYPTION_KEY</code>.</li>
             </ul>
-            <div class="gallery">
+            <div class="gallery gallery--three">
                 <figure class="shot">
                     <a class="shot-open" href="assets/screenshots/media-library.png" data-lightbox data-caption="The media library in Space">
-                        <img src="assets/screenshots/media-library.png" alt="The Media library in Space: asset counters, search and filters, and an empty state inviting the first upload." width="1440" height="900" loading="lazy">
+                        <img src="assets/screenshots/media-library.png" alt="The Media library in Space: asset counters, folder and type facets, search, sort and filter controls and a grid of media assets." width="1440" height="900" loading="lazy">
                     </a>
-                    <figcaption>Media library / upload, folders, filters and trash</figcaption>
+                    <figcaption>Media library / facets, filters and assets</figcaption>
+                </figure>
+                <figure class="shot">
+                    <a class="shot-open" href="assets/screenshots/media-drawer.png" data-lightbox data-caption="The right-side media drawer with telemetry and actions">
+                        <img src="assets/screenshots/media-drawer.png" alt="The media detail drawer showing an image preview, badges, action buttons, telemetry and metadata." width="1440" height="900" loading="lazy">
+                    </a>
+                    <figcaption>Media drawer / telemetry, usages and actions</figcaption>
                 </figure>
                 <figure class="shot">
                     <a class="shot-open" href="assets/screenshots/storage-cdn.png" data-lightbox data-caption="Storage and CDN settings">
-                        <img src="assets/screenshots/storage-cdn.png" alt="The Storage and CDN settings page in Space: driver, CDN and last test cards above a form for driver, bucket, region, endpoint, keys, CDN domain and key prefix." width="1440" height="900" loading="lazy">
+                        <img src="assets/screenshots/storage-cdn.png" alt="The Storage and CDN settings page in Space: driver, CDN and last test cards above storage configuration fields and connection and sync tools." width="1440" height="900" loading="lazy">
                     </a>
-                    <figcaption>Storage &amp; CDN / local disk by default, S3 when a bucket is set</figcaption>
+                    <figcaption>Storage &amp; CDN / S3, sync and invalidation</figcaption>
                 </figure>
             </div>
             <p class="feature__where">Lives at /space/media/ / /space/media/storage/</p>
@@ -240,10 +275,10 @@
                 <li><strong>Merchandising</strong>: categories and tags, discounts with percent or fixed values, minimum subtotal, schedules and usage limits, and moderated product reviews.</li>
                 <li><strong>Storefront</strong>: product listings, category and tag archives, product detail, cart, checkout, wishlist, and an order page with a private access token, invoice and return request.</li>
                 <li><strong>Checkout</strong>: shipping or local pickup, flat shipping with a free-shipping threshold, tax rate and label, discount codes and a manual payment fallback with your bank details and instructions.</li>
-                <li><strong>Pluggable payments</strong>: a provider app registers its checkout through the catalog payment hook. With no provider installed, orders are saved and staff confirm payment in Space.</li>
+                <li><strong>Payments</strong>: hosted checkout for Stripe, PayPal, Paystack and Flutterwave with encrypted provider credentials and connection tests, signed and idempotent webhooks, return-page verification, partial/full refunds, payment link resend, webhook event log and a manual payment fallback.</li>
                 <li><strong>Order desk</strong>: status, payment status, return status, tracking number and URL, internal notes, customer-visible notes and a printable invoice.</li>
             </ul>
-            <div class="gallery">
+            <div class="gallery gallery--three">
                 <figure class="shot">
                     <a class="shot-open" href="assets/screenshots/products.png" data-lightbox data-caption="Products in Space">
                         <img src="assets/screenshots/products.png" alt="The Products list in Space: counters for products, published, low stock and unpaid orders, with a searchable catalogue table showing prices, stock, status and row actions." width="1440" height="900" loading="lazy">
@@ -255,6 +290,12 @@
                         <img src="assets/screenshots/orders.png" alt="The Orders list in Space: counters for orders, paid orders, revenue and pending payment, with a filterable table of orders showing customer, items, total, payment and status." width="1440" height="900" loading="lazy">
                     </a>
                     <figcaption>Orders / payment and fulfilment in one row</figcaption>
+                </figure>
+                <figure class="shot">
+                    <a class="shot-open" href="assets/screenshots/payments.png" data-lightbox data-caption="Payments in Space">
+                        <img src="assets/screenshots/payments.png" alt="The Payments console in Space: settled volume, refunded, pending and failed counters above a searchable and filterable payment list." width="1440" height="900" loading="lazy">
+                    </a>
+                    <figcaption>Payments / provider payments, refunds and webhook events</figcaption>
                 </figure>
             </div>
             <p class="feature__where">Lives at /shop/ / /cart/ / /checkout/ / /space/products/ / /space/orders/</p>
@@ -309,19 +350,26 @@
             <div class="feature__head"><span class="feature__num">08</span><h2>Account centre</h2></div>
             <p class="feature__summary">The customer side of PIXA: a calm place to manage an identity, addresses, security and activity without seeing the studio console.</p>
             <ul>
-                <li><strong>Overview</strong> with recent orders, saved addresses and downloads when commerce is present.</li>
-                <li><strong>Profile</strong> for name, phone, company, avatar, language, timezone and marketing preference.</li>
+                <li><strong>Left navigation panel</strong> with a profile card, grouped links and active states, sticky on desktop and responsive on mobile.</li>
+                <li><strong>Overview</strong> with recent orders, saved addresses, downloads and recent sign-in activity.</li>
+                <li><strong>Profile</strong> with profile photo upload/preview, name, phone, company, language, timezone and marketing preference.</li>
                 <li><strong>Addresses</strong> for shipping and billing, each with a default flag.</li>
                 <li><strong>Security</strong> for password changes and recent sign-in history.</li>
                 <li><strong>Session panel</strong> that links staff to Space and signs out with a POST, never a GET.</li>
                 <li><strong>Auth flows</strong>: email-first sign in, registration, and the full password reset cycle.</li>
             </ul>
-            <div class="gallery gallery--single">
+            <div class="gallery">
                 <figure class="shot">
                     <a class="shot-open" href="assets/screenshots/account-centre.png" data-lightbox data-caption="The customer account centre">
-                        <img src="assets/screenshots/account-centre.png" alt="The account centre in dark theme: a left navigation panel with Overview, Profile, Addresses, Security and session actions, next to a welcome panel with counters and account details." width="1440" height="900" loading="lazy">
+                        <img src="assets/screenshots/account-centre.png" alt="The account centre in dark theme: a sticky left navigation panel with profile photo, overview, activity and session links, next to a welcome hero with profile completion and counters." width="1440" height="900" loading="lazy">
                     </a>
-                    <figcaption>Account centre / customer navigation on the left, identity on the right</figcaption>
+                    <figcaption>Account centre / left navigation, profile completion and overview</figcaption>
+                </figure>
+                <figure class="shot">
+                    <a class="shot-open" href="assets/screenshots/account-profile.png" data-lightbox data-caption="The profile page with photo upload and personal details">
+                        <img src="assets/screenshots/account-profile.png" alt="The account profile page with a profile photo card, upload control and personal information form." width="1440" height="900" loading="lazy">
+                    </a>
+                    <figcaption>Profile / photo upload, contact details and preferences</figcaption>
                 </figure>
             </div>
             <p class="feature__where">Lives at /account/ / auth at /accounts/</p>

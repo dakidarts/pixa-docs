@@ -160,7 +160,7 @@ python manage.py migrate
 python manage.py createsuperuser
 python manage.py seed_pixa
 python manage.py runserver 8061</code></pre>
-            <p>Then open <code>http://127.0.0.1:8061/</code>, <code>/account/</code> and <code>/space/</code>.</p>
+            <p>Then open <code>http://127.0.0.1:8061/</code>, <code>/account/</code> and <code>/space/</code>. <code>seed_pixa</code> seeds pages, menus, socials, Email Studio templates and demo banners idempotently.</p>
         </section>
 
         <section class="section" id="install">
@@ -429,15 +429,24 @@ python manage.py collectstatic --noinput
             <h3>The Studio editor</h3>
             <ul>
                 <li>Toolbar: back to pages, page switcher, save state, device preview, fit and zoom, undo and redo, preview, history, settings and publish.</li>
-                <li>Left rail: layers with reorder, duplicate, show or hide, and delete; plus tabs for Sections, SEO, History and Settings.</li>
+                <li>Left rail: sections with reorder, duplicate, show or hide, and delete; plus tabs for <strong>Sections</strong>, <strong>Theme</strong>, <strong>SEO</strong>, <strong>History</strong> and <strong>Settings</strong>.</li>
+                <li><strong>Theme rail</strong>: edit the brand, accent and background tokens for light and dark themes, display/body fonts, radius, default theme and custom CSS. Saving writes the live <code>ThemeSettings</code> tokens.</li>
+                <li><strong>SEO rail</strong>: SEO title, meta description, canonical URL, Open Graph title and description, social image picked from the media library, and switches for noindex, sitemap inclusion, site search and sign-in requirement. Every field saves to the page and is emitted in the public head.</li>
                 <li>Add a section from the searchable library, or apply a saved preset.</li>
-                <li>Inspector fields are generated from the block schema: text, rich text, image, select, colour, number, checkbox, list and repeater fields.</li>
+                <li>Inspector fields are generated from the block schema: text, rich text, image (media-library picker), select, colour, number, checkbox, list and repeater fields.</li>
                 <li>Autosave with version tokens, a conflict dialog when someone else saved first, and a discard action.</li>
                 <li>Editing locks: a lease per page, released when you leave.</li>
             </ul>
 
+            <figure class="shot">
+                <a class="shot-open" href="assets/screenshots/cms-studio.png" data-lightbox data-caption="The Studio editor with section layers, live preview and inspector">
+                    <img src="assets/screenshots/cms-studio.png" alt="The PIXA Studio editor with the left rail tabs, section layers, live page preview and inspector." width="1440" height="900" loading="lazy">
+                </a>
+                <figcaption>Studio / sections, Theme, SEO, History and Settings rails around a live draft preview</figcaption>
+            </figure>
+
             <h3>Page settings</h3>
-            <p>Title, path, kind, collection, layout, optional template override, homepage flag, parent page, visibility, sitemap and search inclusion, body class, login requirement, custom CSS, SEO title and description, OG image, canonical URL, noindex, translations, status and scheduling.</p>
+            <p>Title, path, kind, collection, layout, optional template override, homepage flag, parent page, visibility, sitemap and search inclusion, body class, login requirement, custom CSS, SEO title and description, Open Graph title/description/social image, canonical URL, noindex, translations, status and scheduling.</p>
 
             <h3>Menus</h3>
             <p><code>Menu</code> and <code>MenuItem</code> power the header, footer and legal navigation. Nothing in the templates hard-codes a link list; when a menu is empty the header falls back to published pages.</p>
@@ -457,6 +466,7 @@ python manage.py collectstatic --noinput
                         <tr><td><code>/api/cms/pages/&lt;id&gt;/schedule/</code></td><td>Schedule the draft for automatic publishing.</td></tr>
                         <tr><td><code>/api/cms/pages/&lt;id&gt;/export/</code> / <code>import/</code></td><td>Move a page document between installations.</td></tr>
                         <tr><td><code>/api/cms/pages/&lt;id&gt;/lock/</code></td><td>Acquire or release the editing lease.</td></tr>
+                        <tr><td><code>/api/cms/theme/</code></td><td>Read and save the live ThemeSettings tokens and fonts from the Theme rail.</td></tr>
                         <tr><td><code>/api/cms/presets/</code></td><td>List, save, update and favourite section presets.</td></tr>
                     </tbody>
                 </table>
@@ -469,12 +479,13 @@ python manage.py collectstatic --noinput
 
             <h3>The media library</h3>
             <ul>
-                <li>Folders with a name, slug and optional parent; upload images, video and documents.</li>
-                <li>Each asset keeps its original, a thumbnail, generated variants, MIME type, size, dimensions, checksum, usage count and download count.</li>
-                <li>Metadata: title, alt text, caption, tags, focal point and public or private.</li>
-                <li>Favourites, filters, bulk actions and a detail drawer with usage information.</li>
+                <li>Folders with a name, slug and optional parent; multi-file upload with drag and drop, duplicate skipping and public/private defaults.</li>
+                <li>Each asset keeps its original, a thumbnail, generated variants, MIME type, size, dimensions, aspect ratio, checksum, usage count and download count.</li>
+                <li>Metadata: title, alt text, caption, tags, focal point, favourite and public or private.</li>
+                <li><strong>Right-side drawer</strong> with full preview, telemetry and metadata, editable fields, focal point, variant links, usage rows that link to the editors using the asset, activity history and actions (copy URL, copy embed, download, archive, restore, delete forever).</li>
+                <li>Filters for kind, folder, favourites and trash; bulk trash, restore, purge, move, favourite and visibility actions.</li>
                 <li>Soft delete: assets go to the trash, can be restored, and are purged from storage only when you confirm.</li>
-                <li>The same picker is used by Studio image fields, banner images, product covers, service images and email image blocks.</li>
+                <li>The same picker is used by Studio image fields, banner images and video, product covers, service images and email image blocks; it auto-fills alt text and updates the preview.</li>
             </ul>
 
             <h3>Storage configuration</h3>
@@ -489,6 +500,7 @@ python manage.py collectstatic --noinput
                         <tr><td><strong>Endpoint URL</strong></td><td>Optional S3-compatible endpoint for Cloudflare R2, MinIO or DigitalOcean Spaces.</td></tr>
                         <tr><td><strong>Access key / secret key</strong></td><td>Credentials, encrypted at rest when <code>PIXA_FIELD_ENCRYPTION_KEY</code> is set. Leave a saved secret blank to keep it.</td></tr>
                         <tr><td><strong>CDN domain</strong></td><td>CloudFront or custom domain used to build public media URLs.</td></tr>
+                        <tr><td><strong>Serve public media from CDN</strong></td><td>When on and a CDN domain is set, all public media URLs - including legacy relative paths - resolve to the CDN.</td></tr>
                         <tr><td><strong>Key prefix</strong></td><td>Optional folder inside the bucket, for example <code>media</code>.</td></tr>
                         <tr><td><strong>Signed URLs</strong></td><td>Use querystring-authenticated S3 URLs instead of public objects.</td></tr>
                         <tr><td><strong>Cache control</strong></td><td>Max-age written on uploaded objects.</td></tr>
@@ -497,14 +509,23 @@ python manage.py collectstatic --noinput
                 </table>
             </div>
 
+            <figure class="shot">
+                <a class="shot-open" href="assets/screenshots/media-drawer.png" data-lightbox data-caption="The media detail drawer">
+                    <img src="assets/screenshots/media-drawer.png" alt="The right-side media drawer with an image preview, badges, copy and download actions, telemetry and metadata fields." width="1440" height="900" loading="lazy">
+                </a>
+                <figcaption>Media drawer / preview, telemetry, metadata, variants, usage and actions</figcaption>
+            </figure>
+
             <h3>Moving to S3 and CloudFront</h3>
             <ol>
                 <li>Create the bucket in the region you want. Block public access unless you serve through CloudFront with an origin access control, or use signed URLs.</li>
                 <li>Create an IAM user or role that can list the bucket and put, get, delete and head objects. Add CloudFront invalidation permission if you want Space to purge the CDN.</li>
                 <li>In Space, set Driver to S3 (or keep Automatic), then the bucket, region, keys and the CDN domain.</li>
                 <li>Use <strong>Test connection</strong>. PIXA writes and deletes a small probe object.</li>
-                <li>Use <strong>Sync</strong> to upload existing local media. It skips objects whose size already matches, and can invalidate CloudFront afterwards.</li>
+                <li>Use <strong>Sync</strong> in Space, or run <code>python manage.py sync_media_to_cdn --invalidate</code>, to upload existing local media. It skips objects whose size already matches and can invalidate CloudFront afterwards; use <code>--dry-run</code> to preview.</li>
                 <li>New uploads now go straight to S3 and are served from the CDN domain.</li>
+                <li><strong>CDN-only serving</strong>: when a CDN domain is configured and <em>Serve public media from CDN</em> is on, every public media URL — including legacy relative paths stored in content — resolves to the CDN domain. Turn it off to test the bucket directly.</li>
+                <li><strong>Private files</strong> stay behind signed, expiring links and are never exposed through the public CDN.</li>
             </ol>
             <div class="tip">
                 <strong>Switching back</strong>
@@ -539,9 +560,19 @@ python manage.py collectstatic --noinput
                 <li>Checkout collects contact, shipping or local pickup, an optional discount code and a payment method.</li>
                 <li>Shipping is a flat rate with an optional free-shipping threshold; tax is a rate plus label from Shop settings.</li>
                 <li>With manual payment, the order is saved as pending and the buyer sees your bank details and instructions.</li>
-                <li>A provider app can register its checkout through the payment hook and appears next to the manual option.</li>
-                <li>Staff confirm payment in Space, which moves the order to paid and triggers the receipt email.</li>
+                <li>Hosted payment providers configured in Space appear next to the manual option; choosing one creates a <code>Payment</code> attempt and redirects to the provider checkout.</li>
+                <li>Staff confirm payment in Space, which moves the order to paid and triggers the receipt email; manual confirmations also write a manual payment ledger row.</li>
             </ol>
+
+            <h3>Payments providers and webhooks</h3>
+            <p>Space &rarr; Payments &rarr; Providers configures Stripe, PayPal, Paystack and Flutterwave. Secrets are encrypted at rest and write-only; blank secret fields keep the stored value. Each provider has a <strong>Test</strong> button and a webhook URL of the form <code>/payments/webhook/&lt;provider&gt;/</code>.</p>
+            <ul>
+                <li><strong>Stripe</strong>: publishable key, secret key and webhook signing secret. Checkout uses hosted Checkout Sessions and verifies the return page server-side before settling.</li>
+                <li><strong>PayPal</strong>: REST client ID, client secret and webhook ID; the webhook signature is verified through PayPal's verification endpoint.</li>
+                <li><strong>Paystack</strong>: public and secret keys; webhook deliveries are checked with the <code>x-paystack-signature</code> HMAC-SHA512 header.</li>
+                <li><strong>Flutterwave</strong>: v3 keys or v4 OAuth client credentials, API base and payment methods; both the legacy <code>verif-hash</code> and the v4 HMAC signature are accepted.</li>
+            </ul>
+            <p>Every webhook delivery is stored once by provider event id. Amount and currency are compared with the local payment before value is released, and <code>Payment.mark_succeeded</code> uses a conditional update so a webhook replay and a return-page verification can both arrive safely. Refunds are tracked per payment (partial or full), call the provider outside database locks, restock a fully refunded order once and are visible from the Payment detail page. The Payments console also lists webhook events, lets owners prune old processed events and resend a payment link to the client.</p>
 
             <h3>The order desk</h3>
             <p>The Orders list shows order number, customer, items, total, payment badge, status and date. The detail view handles line items, totals, payment, fulfilment, tracking, returns, notes and the printable invoice. Statuses cover the normal life of an order from pending to delivered or cancelled; returns have their own request, approval and received states.</p>
@@ -647,7 +678,15 @@ python manage.py collectstatic --noinput
             </ul>
 
             <h3>The Email Studio</h3>
-            <p>Templates are built from blocks and previewed live. The palette includes headings, eyebrows, paragraphs, images, buttons, quotes, callouts, columns, dividers, spacers, signatures and footers. A template can be a campaign layout or a transactional override; the override wins at runtime when it has a stable key and is marked for transactional use.</p>
+            <p>Templates are built from blocks and previewed live. The palette includes headings, eyebrows, paragraphs, images, buttons, quotes, callouts, columns, dividers, spacers, signatures and footers. Rich text blocks use the same WYSIWYG toolbar as the CMS Studio (bold, italic, underline, headings, lists, quote, link, unlink, clear formatting and HTML source), and image fields pick from the media library with automatic alt text. The template list renders a real preview of every template inside its card.</p>
+            <p>A template can be a campaign layout or a transactional override; the override wins at runtime when it has a stable key and is marked for transactional use. Every built-in transactional and notification email — including password reset, newsletter confirmation/welcome, order, payment, service, proposal and notification messages — ships seeded and editable in the Email Studio.</p>
+
+            <figure class="shot">
+                <a class="shot-open" href="assets/screenshots/email-editor.png" data-lightbox data-caption="The rich email editor">
+                    <img src="assets/screenshots/email-editor.png" alt="The PIXA email editor with block structure rail, rich text inspector and live email preview." width="1440" height="900" loading="lazy">
+                </a>
+                <figcaption>Email editor / block structure, rich content and live preview</figcaption>
+            </figure>
 
             <h3>Campaigns</h3>
             <ol>
@@ -687,37 +726,41 @@ python manage.py collectstatic --noinput
             <p>Banners are announcement bars, inline strips and popups managed at <code>/space/banners/</code> and rendered on public pages by the banner partials.</p>
 
             <h3>Templates</h3>
-            <p>Twelve templates, grouped into three families:</p>
+            <p>Sixteen photography-focused templates, grouped into three families:</p>
             <ul>
                 <li><strong>Announcement bars</strong>: <code>announcement</code>, <code>announcement-plain</code>, <code>announcement-urgent</code>.</li>
-                <li><strong>Strips and inline</strong>: <code>footer-strip</code>, <code>home-hero</code>, <code>inline-promo</code>.</li>
-                <li><strong>Popups</strong>: <code>popup-card</code>, <code>popup-lead-magnet</code>, <code>popup-offer</code>, <code>popup-editorial</code>, <code>popup-booking</code>, <code>popup-notice</code>.</li>
+                <li><strong>Strips and inline</strong>: <code>footer-strip</code>, <code>home-hero</code>, <code>inline-promo</code>, <code>inline-video-strip</code>.</li>
+                <li><strong>Popups</strong>: <code>popup-card</code>, <code>popup-portfolio-launch</code>, <code>popup-lead-magnet</code>, <code>popup-offer</code>, <code>popup-editorial</code>, <code>popup-booking</code>, <code>popup-video-reel</code>, <code>popup-video-wedding</code> and <code>popup-notice</code>.</li>
             </ul>
+            <p>Seeded banners use real PIXA photography and two bundled sample videos in <code>assets/videos/</code>; any template can be switched to an image or video URL from the media library.</p>
 
             <h3>The editor</h3>
-            <p>The inspector groups Content (eyebrow, badge, heading, body), Actions (primary and secondary buttons), Media &amp; behaviour (image, dismissible), and Design &amp; delivery (style, placement, schedule, targeting, analytics). The preview updates live at desktop, tablet and mobile widths and can be opened before saving.</p>
+            <p>The inspector groups Content (eyebrow, badge, heading, body), Actions (primary and secondary buttons), Media &amp; behaviour (image, video, image position, popup delay, dismissible), and Design &amp; delivery (style, placement, schedule, targeting, analytics). The body uses the same rich WYSIWYG toolbar as the CMS editor (bold, italic, underline, headings, lists, quote, link, unlink, clear formatting and HTML source). Image and video fields both have a <strong>Library</strong> picker; choosing an image auto-fills its alt text and preview. The preview updates live at desktop, tablet and mobile widths and can be opened before saving.</p>
 
             <h3>Targeting and delivery</h3>
             <ul>
-                <li>Placement: announcement bar, inline strip or popup.</li>
+                <li>Placement: announcement bar, inline strip, home strip, footer strip or popup.</li>
                 <li>Start and end date, optional path prefixes, display frequency in hours and dismissible or persistent.</li>
-                <li>Style, image and image position, translations per language.</li>
+                <li>Style, image and video media, image position, translations per language.</li>
                 <li>Popups have a configurable delay before opening.</li>
+                <li>Videos render muted, autoplaying and looping inline (controls on inline strips and popups), with the image as poster frame; only safe local or http(s) media URLs are accepted.</li>
                 <li>Impressions and clicks are recorded through the public tracking endpoints.</li>
             </ul>
         </section>
 
         <section class="section" id="account">
             <div class="section-head"><span class="section-index">11</span><h2>Account centre</h2></div>
-            <p>The customer side of PIXA at <code>/account/</code>, available to any signed-in user.</p>
+            <p>The customer side of PIXA at <code>/account/</code>, available to any signed-in user. A sticky left navigation panel carries the profile card, grouped links (Overview, Profile, Addresses, Security, orders and downloads) and the session actions, while the main panel shows identity, counters, recent orders, addresses and recent sign-in events.</p>
             <div class="table-wrap">
                 <table>
                     <thead><tr><th>Page</th><th>What it does</th></tr></thead>
                     <tbody>
-                        <tr><td><code>/account/</code></td><td>Overview with recent orders, addresses and downloads when commerce is present.</td></tr>
-                        <tr><td><code>/account/profile/</code></td><td>Name, phone, company, avatar, language, timezone and marketing preference.</td></tr>
+                        <tr><td><code>/account/</code></td><td>Overview with recent orders, addresses, downloads and security activity.</td></tr>
+                        <tr><td><code>/account/profile/</code></td><td>Name, phone, company, profile photo upload, language, timezone and marketing preference.</td></tr>
                         <tr><td><code>/account/addresses/</code></td><td>Shipping and billing addresses with a default.</td></tr>
                         <tr><td><code>/account/security/</code></td><td>Password change and recent sign-in history.</td></tr>
+                        <tr><td><code>/account/orders/</code></td><td>Order history with status, totals and invoice links.</td></tr>
+                        <tr><td><code>/account/downloads/</code></td><td>Digital purchases available after payment.</td></tr>
                     </tbody>
                 </table>
             </div>
